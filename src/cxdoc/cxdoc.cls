@@ -39,8 +39,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Core and layout
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
 \RequirePackage[
         top=2.5cm,
         bottom=2.5cm,
@@ -50,35 +48,15 @@
 ]{geometry}
 
 % Structure
-\RequirePackage{titlesec}
-\RequirePackage[titletoc]{appendix}
 \RequirePackage{etoolbox}
 \RequirePackage{fancyhdr}
 \RequirePackage{lastpage}
-\RequirePackage{booktabs}
 
 % Graphics
 \RequirePackage{graphicx}
-\RequirePackage{xcolor}
-
-% Fonts
-\RequirePackage{fontspec}
-\RequirePackage{unicode-math}
-\RequirePackage{libertine}
-\RequirePackage{inconsolata}
-
-% Code
-\RequirePackage{listings}
 
 % Captions
 \RequirePackage{caption}
-\RequirePackage{subcaption}
-
-% Mathem
-\RequirePackage{amsmath}
-
-% PDF
-\RequirePackage[final]{pdfpages}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Project metadata definitions
