@@ -138,12 +138,12 @@
                 \sffamily
 
                 % Optional logo in the top-right corner
-                % \begin{flushright}
-                %         \ifx\@logo\@empty
-                %         \else
-                %                 \includegraphics[height=1.8cm]{\@logo}
-                %         \fi
-                % \end{flushright}
+                \begin{flushright}
+                        \ifx\@logo\@empty
+                        \else
+                                \includegraphics[height=1.8cm]{\@logo}
+                        \fi
+                \end{flushright}
 
                 \vspace{2cm}
 
