@@ -21,6 +21,7 @@ cxdocpkg
 ├── README.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── ROADMAP.md
 ├── LICENSE
 ├── LICENSES
 │   ├── CC-BY-4.0.txt
@@ -45,6 +46,10 @@ See the files in `examples` fo usage examples.
 ## Contribution
 
 See the [contributing](CONTRIBUTING.md)
+
+## Roadmap
+
+Planned work and ideas are listed in the [roadmap](ROADMAP.md).
 
 ## Licensing
 
