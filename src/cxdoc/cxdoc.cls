@@ -62,16 +62,17 @@
 % Project metadata definitions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\@project}{Project Name}
+% All metadata is optional: it starts empty and empty values are not printed
+\newcommand{\@project}{}
 \newcommand{\project}[1]{\renewcommand{\@project}{#1}}
 
-\newcommand{\@docid}{PRJ-DOC-001}
+\newcommand{\@docid}{}
 \newcommand{\docid}[1]{\renewcommand{\@docid}{#1}}
 
-\newcommand{\@docversion}{v1.0}
+\newcommand{\@docversion}{}
 \newcommand{\docversion}[1]{\renewcommand{\@docversion}{#1}}
 
-\newcommand{\@client}{Client / Organization}
+\newcommand{\@client}{}
 \newcommand{\client}[1]{\renewcommand{\@client}{#1}}
 
 \newcommand{\@logo}{}
@@ -81,17 +82,42 @@
 % Title, author and date copies
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% maketitle clears the values, so to use them we need to redefine them and make
+% \maketitle clears the values, so to use them we need to redefine them and make
 % a hook so that other commands can reuse them
 
 \def\cxdoc@title{}
 \def\cxdoc@author{}
 \def\cxdoc@date{}
 
+% This are kept for \maketitle, but the class copies them as empty values.
+\let\cxdoc@notitle\@title
+\let\cxdoc@noauthor\@author
+
 \newcommand{\cxdoc@savetitle}{%
-        \let\cxdoc@title\@title
-        \let\cxdoc@author\@author
+        \ifx\@title\cxdoc@notitle
+                \def\cxdoc@title{}%
+        \else
+                \let\cxdoc@title\@title
+        \fi
+        \ifx\@author\cxdoc@noauthor
+                \def\cxdoc@author{}%
+        \else
+                \let\cxdoc@author\@author
+        \fi
         \let\cxdoc@date\@date
+}
+
+% "<ID> <version>", without the space when one of them is empty
+\newcommand{\cxdoc@idversion}{%
+        \@docid
+        \ifboolexpr{test {\ifdefempty{\@docid}}
+                or test {\ifdefempty{\@docversion}}}{}{\ }%
+        \@docversion
+}
+
+% \cxdoc@coverrow{<label>}{<macro>}: cover table row, only if not empty
+\newcommand{\cxdoc@coverrow}[2]{%
+        \ifdefempty{#2}{}{\textbf{#1:} & #2 \\}%
 }
 
 \AddToHook{begindocument/end}{\cxdoc@savetitle}
@@ -108,7 +134,7 @@
 %% L: Project
 %% R: Document ID Version
 \fancyhead[LO, RE]{\@project}
-\fancyhead[RO, LE]{{\@docid} {\@docversion}}
+\fancyhead[RO, LE]{\cxdoc@idversion}
 
 % Footer:
 %% L: Document title
@@ -117,7 +143,7 @@
 \fancyfoot[RO, LE]{Page {\thepage} of \pageref{LastPage}}
 
 \renewcommand{\headrulewidth}{0.4pt}
-% \renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
 
 % Clean style without headers/footers for cover and back cover pages
 \fancypagestyle{coverpage}{
@@ -143,9 +169,10 @@
 
                 \vspace{2cm}
 
-                % {\large\bfseries\MakeUppercase{\@project}\par}
-                {\large\bfseries\@project\par}
-                \vspace{0.5cm}
+                \ifdefempty{\@project}{}{%
+                        {\large\bfseries\@project\par}%
+                        \vspace{0.5cm}%
+                }
                 {\Huge\bfseries\cxdoc@title\par}
                 \vspace{0.4cm}
                 \rule{\textwidth}{1.5pt}
@@ -154,11 +181,11 @@
 
                 % Metadata summary block on the cover page
                 \begin{tabular}{@{}ll@{}}
-                        \textbf{Document ID:} & \@docid \\
-                        \textbf{Version:}     & \@docversion \\
-                        \textbf{Client:}      & \@client \\
-                        \textbf{Author:}      & \cxdoc@author \\
-                        \textbf{Date:}        & \cxdoc@date \\
+                        \cxdoc@coverrow{Document ID}{\@docid}
+                        \cxdoc@coverrow{Version}{\@docversion}
+                        \cxdoc@coverrow{Client}{\@client}
+                        \cxdoc@coverrow{Author}{\cxdoc@author}
+                        \cxdoc@coverrow{Date}{\cxdoc@date}
                 \end{tabular}
 
                 \vspace{1cm}
@@ -177,10 +204,27 @@
         \null
         \vfill
         \begin{center}
-                \rule{0.6\textwidth}{0.5pt}\\[0.4cm]
-                {\small\bfseries\@project}\\[0.2cm]
-                {\footnotesize{{\@docid} {\@docversion} | {\@client}}}\\[0.2cm]
-                {\footnotesize{Generated on {\cxdoc@date}}}
+                \rule{0.6\textwidth}{0.5pt}\par
+                \vspace{0.4cm}
+                \ifdefempty{\@project}{}{%
+                        {\small\bfseries\@project\par}%
+                        \vspace{0.2cm}%
+                }
+                \ifboolexpr{test {\ifdefempty{\@docid}}
+                        and test {\ifdefempty{\@docversion}}
+                        and test {\ifdefempty{\@client}}}{}{%
+                        {\footnotesize
+                                \cxdoc@idversion
+                                \ifboolexpr{(test {\ifdefempty{\@docid}}
+                                        and test {\ifdefempty{\@docversion}})
+                                        or test {\ifdefempty{\@client}}}%
+                                        {}{\ | }%
+                                \@client\par}%
+                        \vspace{0.2cm}%
+                }
+                \ifdefempty{\cxdoc@date}{}{%
+                        {\footnotesize Generated on \cxdoc@date\par}%
+                }
         \end{center}
         \vspace{1cm}
 }
