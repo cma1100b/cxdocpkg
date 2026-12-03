@@ -8,7 +8,16 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- cxdoc: project metadata (`\project`, `\docid`, `\docversion`, `\client`)
+  starts empty instead of placeholder values, and empty values are not
+  printed on the cover, header or back cover.
+
 ### Fixed
+
+- cxdoc: documents without `\title` or `\author` compile again; the footer
+  and cover leave those fields empty.
 
 - cxdoc: the footer title, the cover and the back cover date are no longer
   empty after `\maketitle`; the class keeps its own copy of the title,
