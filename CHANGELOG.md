@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- cxdoc: `\makecover` no longer fails when no `\logo` is given.
+
 ## [v0.1.0] - 2026-11-23
 
 Initial version

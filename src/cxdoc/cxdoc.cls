@@ -116,10 +116,9 @@
                 \sffamily
 
                 \begin{flushright}
-                        \ifx\@logo\@empty
-                        \else
-                                \includegraphics[height=1.8cm]{\@logo}
-                        \fi
+                        \ifdefempty{\@logo}{}{%
+                                \includegraphics[height=1.8cm]{\@logo}%
+                        }
                 \end{flushright}
 
                 \vspace{2cm}
