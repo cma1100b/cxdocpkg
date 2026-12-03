@@ -78,6 +78,26 @@
 \newcommand{\logo}[1]{\renewcommand{\@logo}{#1}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title, author and date copies
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% maketitle clears the values, so to use them we need to redefine them and make
+% a hook so that other commands can reuse them
+
+\def\cxdoc@title{}
+\def\cxdoc@author{}
+\def\cxdoc@date{}
+
+\newcommand{\cxdoc@savetitle}{%
+        \let\cxdoc@title\@title
+        \let\cxdoc@author\@author
+        \let\cxdoc@date\@date
+}
+
+\AddToHook{begindocument/end}{\cxdoc@savetitle}
+\AddToHook{cmd/maketitle/before}{\cxdoc@savetitle}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Headers and footers
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -93,7 +113,7 @@
 % Footer:
 %% L: Document title
 %% R: pagination
-\fancyfoot[LO, RE]{\@title}
+\fancyfoot[LO, RE]{\cxdoc@title}
 \fancyfoot[RO, LE]{Page {\thepage} of \pageref{LastPage}}
 
 \renewcommand{\headrulewidth}{0.4pt}
@@ -126,7 +146,7 @@
                 % {\large\bfseries\MakeUppercase{\@project}\par}
                 {\large\bfseries\@project\par}
                 \vspace{0.5cm}
-                {\Huge\bfseries\@title\par}
+                {\Huge\bfseries\cxdoc@title\par}
                 \vspace{0.4cm}
                 \rule{\textwidth}{1.5pt}
 
@@ -137,8 +157,8 @@
                         \textbf{Document ID:} & \@docid \\
                         \textbf{Version:}     & \@docversion \\
                         \textbf{Client:}      & \@client \\
-                        \textbf{Author:}      & \@author \\
-                        \textbf{Date:}        & \@date \\
+                        \textbf{Author:}      & \cxdoc@author \\
+                        \textbf{Date:}        & \cxdoc@date \\
                 \end{tabular}
 
                 \vspace{1cm}
@@ -160,7 +180,7 @@
                 \rule{0.6\textwidth}{0.5pt}\\[0.4cm]
                 {\small\bfseries\@project}\\[0.2cm]
                 {\footnotesize{{\@docid} {\@docversion} | {\@client}}}\\[0.2cm]
-                {\footnotesize{Generated on {\@date}}}
+                {\footnotesize{Generated on {\cxdoc@date}}}
         \end{center}
         \vspace{1cm}
 }

@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Fixed
 
+- cxdoc: the footer title, the cover and the back cover date are no longer
+  empty after `\maketitle`; the class keeps its own copy of the title,
+  author and date.
 - cxdoc: `\makecover` no longer fails when no `\logo` is given.
 
 ## [v0.1.0] - 2026-11-23
