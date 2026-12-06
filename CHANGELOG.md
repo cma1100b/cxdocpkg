@@ -16,9 +16,9 @@ and this project adheres to
   the back cover. Lines can be split with `\\`.
 - cxdoc: the PDF title and author metadata are taken from `\title` and
   `\author` (hyperref `pdfusetitle`).
-- cxdoc: `\makecontact` typesets the back cover details where it is
-  called, with no page break or page style (e.g. at the end of a
-  two-column document). `\makebackcover` uses it.
+- cxdoc: `\makecontact` typesets the contact details as normal,
+  left-aligned text where it is called (e.g. at the end of a two-column
+  document).
 - README: usage section for `cxdoc`.
 - CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
   messages, with its mapping to changelog sections and version bumps.
