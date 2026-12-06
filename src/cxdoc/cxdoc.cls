@@ -147,7 +147,19 @@
 %% L: Document title
 %% R: pagination
 \fancyfoot[LO, RE]{\cxdoc@title}
-\fancyfoot[RO, LE]{Page {\thepage} of \pageref*{LastPage}}
+\fancyfoot[RO, LE]{Page {\thepage} of \cxdoc@totalpages}
+
+% Total pages: the last page before the back cover, saved in the .aux file by
+% \makebackcover, or LastPage if there is no back cover
+\newcommand{\cxdoc@lastshipped}{0}
+\AddToHook{shipout/before}{\xdef\cxdoc@lastshipped{\the\c@page}}
+\newcommand{\cxdoc@totalpages}{%
+        \ifdefined\cxdoc@lastpage
+                \cxdoc@lastpage
+        \else
+                \pageref*{LastPage}%
+        \fi
+}
 
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -226,6 +238,9 @@
 
 \newcommand{\makebackcover}{%
         \clearpage
+        % The back cover is not counted in the footer page total
+        \immediate\write\@auxout{%
+                \gdef\string\cxdoc@lastpage{\cxdoc@lastshipped}}%
         \thispagestyle{coverpage}
         \sffamily
         \null
