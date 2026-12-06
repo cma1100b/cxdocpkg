@@ -35,11 +35,3 @@ Each item states the component it affects and its status:
 - **Proposal**: placeholders for unwritten content (e.g. `\placeholder{…}`,
   a visible "TODO" box) and an option that lists them as warnings in the
   compilation log. Useful for release candidates, not for final releases.
-
-## Infrastructure
-
-### Docker image for builds and CI/CD
-
-- **Status**: Planned
-- **Proposal**: an image with the reference TeX toolchain, used to build the
-  examples with the three engines in CI.

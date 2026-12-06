@@ -27,6 +27,11 @@ cxdocpkg
 │   ├── CC-BY-4.0.txt
 │   ├── LPPL-1.3c.txt
 │   └── MIT.txt
+├── .github
+│   ├── ISSUE_TEMPLATE/       issue forms
+│   ├── pull_request_template.md
+│   └── workflows/build.yml   CI: build the examples
+├── Dockerfile                reference TeX toolchain
 ├── Makefile
 ├── examples
 │   └── cxdoc.tex

@@ -54,22 +54,45 @@ State which component the change affects:
 
 ### Prerequisites
 
-- A TeX Live installation with **LuaLaTeX** and **latexmk**.
-- **GNU make**.
-
-> A Docker image with the reference TeX toolchain is planned, to provide
-> reproducible builds and to be used by CI/CD. Until then, use a local TeX
-> Live installation.
+- **GNU make**, and either:
+  - a TeX Live installation with **pdfLaTeX**, **XeLaTeX**, **LuaLaTeX**
+    and **latexmk**, or
+  - **Docker**, to use the reference toolchain (see below).
 
 ### Building
 
 ```sh
-make        # build every example in examples/ into build/
-make clean  # remove build artifacts
+make                      # build every example with LuaLaTeX
+make ENGINE=pdflatex      # ... or with pdflatex / xelatex
+make all-engines          # build with the three engines
+make check                # fail if any log in build/ has warnings
+make clean                # remove build/
 ```
 
-The Makefile sets `TEXINPUTS=src//:`, so the examples pick up the class and
-packages straight from `src/` without installing them.
+The examples are built into `build/<engine>/`. The Makefile sets
+`TEXINPUTS=src//:`, so they pick up the class and packages straight from
+`src/` without installing them.
+
+`make check` fails on LaTeX, package and class warnings, and lists
+overfull/underfull boxes without failing, for you to review.
+
+### Docker
+
+The `Dockerfile` provides the reference toolchain (a frozen TeX Live 2025),
+the same one used in CI:
+
+```sh
+make docker               # build the image, then all-engines and check
+```
+
+The repository is mounted in the container and the build runs as your user,
+so `build/` is not owned by root.
+
+### Continuous integration
+
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml))
+runs `make` and `make check` with the three engines on every push and pull
+request to `dev` and `main`. The PDFs are kept as build artifacts.
 
 ## Project layout
 
@@ -106,7 +129,8 @@ There is no automated test suite yet; the examples are the tests.
 
 - Every user-facing feature must be shown in a file under `examples/` (extend
   an existing one or add a new one).
-- `make` must build **all** examples without errors and without new warnings.
+- `make all-engines check` must build **all** examples with the three
+  engines, without errors and without new warnings.
 - Open the generated PDFs in `build/` and check the output visually.
 
 ## Versioning
@@ -217,9 +241,9 @@ instead of MAJOR.
 Authors should self-check these items before opening a pull request, and
 reviewers verify them during the review.
 
-- [ ] **Builds cleanly**: `make` succeeds with no errors and no new warnings
-      (including overfull/underfull boxes and undefined references). The PDF
-      output was checked visually.
+- [ ] **Builds cleanly**: `make all-engines check` succeeds with no errors
+      and no new warnings (including overfull/underfull boxes and undefined
+      references). The PDF output was checked visually.
 - [ ] **Readable**: follows `.editorconfig`; sections and non-obvious macros
       are commented; names are meaningful.
 - [ ] **Safe**: no `\write18` or `--shell-escape` requirements; no reading or
