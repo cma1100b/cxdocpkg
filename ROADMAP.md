@@ -1,13 +1,22 @@
 # cxdocpkg Roadmap
 
-Ideas and planned work that are not scheduled yet, so they do not get lost.
-Released and in-progress changes are tracked in the
-[changelog](CHANGELOG.md).
+Ideas and planned work, so they do not get lost. Released and in-progress
+changes are tracked in the [changelog](CHANGELOG.md).
 
 Each item states the component it affects and its status:
 
-- **Planned**: agreed, waiting for a release to be assigned.
+- **Planned**: agreed; the target release is given when known.
 - **Idea**: worth doing, still to be discussed or designed.
+
+## Towards v1.0.0
+
+The packages needed to write complete documents come next, one minor
+release each:
+
+| Release  | Content                                    |
+| -------- | ------------------------------------------ |
+| `v0.3.0` | [`cxrev`](#cxrev-revision-history)         |
+| `v0.4.0` | [`cxtrace`](#cxtrace-traceability-items)   |
 
 ## Document class (`cxdoc`)
 
@@ -21,12 +30,19 @@ Each item states the component it affects and its status:
 
 ### `cxrev`: revision history
 
-- **Status**: Planned
+- **Status**: Planned for `v0.3.0`
 - **Proposal**: `\revision{<version>}{<changes>}{<date>}` to record each
   revision and `\makerevisions` to print the table where the author wants
   it, with a warning when the last revision does not match `\docversion`.
   Used by almost every document, but it is a helper, not part of the page
   layout, so it lives in a package instead of the class.
+
+### `cxtrace`: traceability items
+
+- **Status**: Planned for `v0.4.0`
+- **Proposal**: complete the preliminary package in `src/cxtrace/`, which
+  only implements requirements so far, with tests, test results and
+  checkpoints, so it can be used in real documents.
 
 ### `cxdraft`: drafting helpers
 
