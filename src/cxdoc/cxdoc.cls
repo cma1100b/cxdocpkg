@@ -214,6 +214,7 @@
 \newcommand{\makecontact}{%
         \ifdefempty{\@contact}{}{%
                 \begin{flushleft}
+                        \noindent\rule{\linewidth}{0.5pt}
                         \@contact
                 \end{flushleft}%
         }%
