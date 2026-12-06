@@ -77,8 +77,9 @@ Every field is optional; empty fields are not printed.
 | `\logo{<file>}`    | Cover                            |
 | `\contact{…}`      | Back cover (lines split by `\\`) |
 
-`\title`, `\author` and `\date` are the standard commands; the class keeps
-a copy of their values, so they are still available after `\maketitle`.
+`\makecontact` shows the same data as the back cover. `\title`, `\author`
+and `\date` are the standard commands; the class keeps a copy of their
+values, so they are still available after `\maketitle`.
 
 #### Cover and back cover
 
@@ -87,6 +88,7 @@ a copy of their values, so they are still available after `\maketitle`.
 | `\makecover`     | Cover page, without header or footer           |
 | `\maketitle`     | Standard `article` title                       |
 | `\makebackcover` | Back cover on a new page, with the metadata    |
+| `\makecontact`   | Back cover metadata in place, without new page |
 
 Combine them as needed:
 
@@ -95,6 +97,7 @@ Combine them as needed:
 | Cover and title on the first page     | `\makecover` + `\maketitle`          |
 | Cover and a separate title page       | `titlepage` option + both commands   |
 | No cover                              | `\maketitle` only                    |
+| Short or two-column document          | `\makecontact` at the end            |
 
 #### Fonts
 
