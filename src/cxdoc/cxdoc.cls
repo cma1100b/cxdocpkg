@@ -247,7 +247,8 @@
 % Endload
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Load hyperref near the end of the class to avoid package conflicts
-\RequirePackage[hidelinks]{hyperref}
+% Load hyperref near the end of the class to avoid package conflicts.
+% pdfusetitle fills the PDF title and author from \title and \author.
+\RequirePackage[hidelinks, pdfusetitle]{hyperref}
 
 \endinput

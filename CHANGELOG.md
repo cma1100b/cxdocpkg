@@ -12,6 +12,8 @@ and this project adheres to
 
 - cxdoc: `\contact{…}` sets optional contact details, shown at the end of
   the back cover. Lines can be split with `\\`.
+- cxdoc: the PDF title and author metadata are taken from `\title` and
+  `\author` (hyperref `pdfusetitle`).
 
 ### Changed
 
