@@ -11,16 +11,6 @@ Each item states the component it affects and its status:
 
 ## Document class (`cxdoc`)
 
-### Contact block without page style
-
-- **Status**: Idea
-- **Problem**: `\makebackcover` forces its own page, page style and
-  position, so it breaks in `twocolumn` documents and is too much for short
-  documents that only need the contact details at the end.
-- **Proposal**: a helper (e.g. `\makecontact`) that typesets the same
-  information as the back cover wherever it is called, with no page break,
-  page style or positioning. `\makebackcover` can reuse it internally.
-
 ### Section heading style
 
 - **Status**: Idea
