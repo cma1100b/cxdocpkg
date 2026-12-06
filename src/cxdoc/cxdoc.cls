@@ -266,7 +266,9 @@
 % Backcover page
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\makebackcover}{%
+% \makebackcover[<text>]: the optional text (e.g. a license or legal notice)
+% goes under the metadata
+\newcommand{\makebackcover}[1][]{%
         \clearpage
         % The back cover is not counted in the footer page total
         \immediate\write\@auxout{%
@@ -302,6 +304,10 @@
                 \ifdefempty{\@contact}{}{%
                         \vspace{0.4cm}%
                         {\footnotesize\@contact\par}%
+                }
+                \ifblank{#1}{}{%
+                        \vspace{0.4cm}%
+                        {\footnotesize #1\par}%
                 }
         \end{center}
         \vspace{1cm}

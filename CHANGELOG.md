@@ -22,6 +22,8 @@ and this project adheres to
 - cxdoc: in two-sided documents, `\makecover` adds a blank page after the
   cover, so page 1 is a right-hand page, and `\makebackcover` puts the
   back cover on a left-hand page.
+- cxdoc: `\makebackcover[<text>]` adds a free text (e.g. a license or a
+  legal notice) under the back cover metadata.
 - README: usage section for `cxdoc`.
 - CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
   messages, with its mapping to changelog sections and version bumps.
