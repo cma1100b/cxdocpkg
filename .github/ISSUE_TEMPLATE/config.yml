@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/cma1100b/cxdocpkg/blob/main/CONTRIBUTING.md
+    about: How to report bugs, suggest features and contribute changes.

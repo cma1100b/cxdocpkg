@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: MIT
+
+name: Bug report
+description: Report a problem with a class or package of cxdocpkg.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search the existing issues first
+        to avoid duplicates. See CONTRIBUTING.md for more details.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which class or package is affected?
+      options:
+        - cxdoc (document class)
+        - cxtrace (traceability package)
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: TeX engine
+      description: Engine used to compile the document.
+      multiple: true
+      options:
+        - pdfLaTeX
+        - XeLaTeX
+        - LuaLaTeX
+    validations:
+      required: true
+
+  - type: textarea
+    id: version
+    attributes:
+      label: TeX distribution and engine version
+      description: Output of `lualatex --version` (or the engine you use).
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: minimal-example
+    attributes:
+      label: Minimal example
+      description: The smallest `.tex` file that reproduces the problem.
+      render: latex
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: The relevant errors or warnings from the `.log` file.
+      render: text
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: >-
+        What actually happened. A screenshot of the PDF helps.
+    validations:
+      required: true
