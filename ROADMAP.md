@@ -19,6 +19,15 @@ Each item states the component it affects and its status:
 
 ## New packages
 
+### `cxrev`: revision history
+
+- **Status**: Planned
+- **Proposal**: `\revision{<version>}{<changes>}{<date>}` to record each
+  revision and `\makerevisions` to print the table where the author wants
+  it, with a warning when the last revision does not match `\docversion`.
+  Used by almost every document, but it is a helper, not part of the page
+  layout, so it lives in a package instead of the class.
+
 ### `cxdraft`: drafting helpers
 
 - **Status**: Idea
