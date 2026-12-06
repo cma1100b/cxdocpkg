@@ -24,6 +24,8 @@ and this project adheres to
   back cover on a left-hand page.
 - cxdoc: `\makebackcover[<text>]` adds a free text (e.g. a license or a
   legal notice) under the back cover metadata.
+- cxdoc: `\makecover` warns if `\title`, `\docid` or `\docversion` is
+  empty.
 - README: usage section for `cxdoc`.
 - CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
   messages, with its mapping to changelog sections and version bumps.

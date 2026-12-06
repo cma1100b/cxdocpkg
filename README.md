@@ -92,6 +92,8 @@ a copy of their values, so they are still available after `\maketitle`.
 In two-sided documents (the default), `\makecover` adds a blank page after
 the cover, so page 1 is a right-hand page, and the back cover always goes
 on a left-hand page. The back cover is not counted in the footer page total.
+`\makecover` warns (it is not an error) if `\title`, `\docid` or
+`\docversion` is empty.
 
 Combine them as needed:
 

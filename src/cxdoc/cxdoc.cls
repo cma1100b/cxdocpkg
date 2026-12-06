@@ -200,7 +200,19 @@
 % Cover page
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% \cxdoc@warnempty{<macro>}{<command>}: warn if a field the cover needs to
+% identify the document is empty (a warning, never an error)
+\newcommand{\cxdoc@warnempty}[2]{%
+        \ifdefempty{#1}{%
+                \ClassWarning{cxdoc}{No #2 given; the cover will not show
+                        it}%
+        }{}%
+}
+
 \newcommand{\makecover}{
+        \cxdoc@warnempty{\cxdoc@title}{\string\title}
+        \cxdoc@warnempty{\@docid}{\string\docid}
+        \cxdoc@warnempty{\@docversion}{\string\docversion}
         \begin{titlepage}
                 \thispagestyle{coverpage}
                 \sffamily
