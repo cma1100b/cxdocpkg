@@ -29,7 +29,11 @@ OBJS     := $(SRCS:$(SRCD)/%.tex=$(OBJD)/%.pdf)
 WARNINGS  = ^(LaTeX|Package|Class)( [^ ]+)? Warning
 BOXES     = ^(Overfull|Underfull) .[hv]box
 
-.PHONY: all all-engines check clean
+# Docker image with the reference TeX toolchain (see Dockerfile)
+DOCKER    = docker
+IMAGE     = cxdocpkg
+
+.PHONY: all all-engines check clean docker-image docker
 
 all: $(OBJS)
 
@@ -54,3 +58,12 @@ check:
 
 clean:
 	rm -rf $(BUILDD)
+
+docker-image:
+	$(DOCKER) build -t $(IMAGE) .
+
+# Build and check every engine in the container, as the current user so that
+# build/ is not owned by root
+docker: docker-image
+	$(DOCKER) run --rm -v "$(CURDIR)":/work -u "$$(id -u):$$(id -g)" \
+		-e HOME=/tmp $(IMAGE)
