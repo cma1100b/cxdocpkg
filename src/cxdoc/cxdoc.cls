@@ -22,7 +22,7 @@
 %% This work consists of the cxdoc.cls file.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{cxdoc}[2026/12/06 v0.2.0-rc3 CX Project document class]
+\ProvidesClass{cxdoc}[2026/12/06 v0.2.0-rc4 CX Project document class]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Base class and options
