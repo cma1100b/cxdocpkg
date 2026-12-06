@@ -36,15 +36,6 @@ Each item states the component it affects and its status:
   a visible "TODO" box) and an option that lists them as warnings in the
   compilation log. Useful for release candidates, not for final releases.
 
-## Documentation
-
-### Recommended font setup
-
-- **Status**: Planned
-- **Proposal**: the class does not load fonts; document in the README or in
-  the examples a preamble snippet that sets Libertine and Inconsolata and
-  works with pdfLaTeX, XeLaTeX and LuaLaTeX.
-
 ## Infrastructure
 
 ### Docker image for builds and CI/CD

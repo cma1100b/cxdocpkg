@@ -1,8 +1,9 @@
 % SPDX-License-Identifier: LPPL-1.3c
 %
 % Document class for the CX project.
-% It extends the Article class to standarize the page format, cover page, back
-% page and title page of all the ducuments of the CX project.
+% It extends the article class with a common page layout, header and footer,
+% and optional helpers for a cover page (\makecover) and a back cover
+% (\makebackcover). Standard commands such as \maketitle are not redefined.
 %
 %% Copyright (c) 2026 Carlos Madrid
 %%
@@ -21,7 +22,7 @@
 %% This work consists of the cxdoc.cls file.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{cxdoc}[2026/11/22 v0.1.0 CX Project document class]
+\ProvidesClass{cxdoc}[2026/12/06 v0.2.0-rc1 CX Project document class]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Base class and options
