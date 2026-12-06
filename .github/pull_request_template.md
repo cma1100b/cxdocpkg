@@ -14,9 +14,9 @@ Closes #
 
 ## Code review checklist
 
-- [ ] **Builds cleanly**: `make` succeeds with no errors and no new warnings
-      (including overfull/underfull boxes and undefined references). The PDF
-      output was checked visually.
+- [ ] **Builds cleanly**: `make all-engines check` succeeds with no errors
+      and no new warnings (including overfull/underfull boxes and undefined
+      references). The PDF output was checked visually.
 - [ ] **Readable**: follows `.editorconfig`; sections and non-obvious macros
       are commented; names are meaningful.
 - [ ] **Safe**: no `\write18` or `--shell-escape` requirements; no reading or
