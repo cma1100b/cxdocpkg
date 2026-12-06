@@ -213,7 +213,16 @@
 
                 \vspace{1cm}
         \end{titlepage}
+        % Two-sided: blank back of the cover, so page 1 is a right-hand page
+        \if@twoside\cxdoc@blankpage\fi
         \setcounter{page}{1}
+}
+
+% Empty page with no header or footer
+\newcommand{\cxdoc@blankpage}{%
+        \null
+        \thispagestyle{empty}%
+        \clearpage
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -241,6 +250,8 @@
         % The back cover is not counted in the footer page total
         \immediate\write\@auxout{%
                 \gdef\string\cxdoc@lastpage{\cxdoc@lastshipped}}%
+        % Two-sided: the back cover goes on a left-hand (even) page
+        \if@twoside\ifodd\c@page\cxdoc@blankpage\fi\fi
         \thispagestyle{coverpage}
         \sffamily
         \null

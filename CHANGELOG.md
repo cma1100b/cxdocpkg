@@ -19,6 +19,9 @@ and this project adheres to
 - cxdoc: `\makecontact` typesets the contact details as normal,
   left-aligned text where it is called (e.g. at the end of a two-column
   document).
+- cxdoc: in two-sided documents, `\makecover` adds a blank page after the
+  cover, so page 1 is a right-hand page, and `\makebackcover` puts the
+  back cover on a left-hand page.
 - README: usage section for `cxdoc`.
 - CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
   messages, with its mapping to changelog sections and version bumps.
