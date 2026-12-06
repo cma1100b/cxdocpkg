@@ -67,6 +67,8 @@ and this project adheres to
   author and date.
 - cxdoc: `\makecover` no longer fails when no `\logo` is given.
 - cxdoc: the back cover is no longer counted in the "Page X of Y" total.
+- cxdoc: the `oneside` and `10pt` options work; before, the class
+  defaults (`twoside`, `11pt`) always took precedence.
 - cxdoc: the rule under the cover title no longer overflows the margin.
 
 ## [v0.1.0] - 2026-11-23

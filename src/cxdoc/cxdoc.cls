@@ -28,12 +28,23 @@
 % Base class and options
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Pass unknown options to the base class (e.g. draft, twoside)
+% Defaults (11pt, two-sided) that the document options can change. article
+% processes its options in declaration order, not in the given order, so
+% passing both twoside and oneside would always give twoside.
+\newcommand{\cxdoc@size}{11pt}
+\newcommand{\cxdoc@sides}{twoside}
+\DeclareOption{10pt}{\renewcommand{\cxdoc@size}{10pt}}
+\DeclareOption{11pt}{\renewcommand{\cxdoc@size}{11pt}}
+\DeclareOption{12pt}{\renewcommand{\cxdoc@size}{12pt}}
+\DeclareOption{oneside}{\renewcommand{\cxdoc@sides}{oneside}}
+\DeclareOption{twoside}{\renewcommand{\cxdoc@sides}{twoside}}
+
+% Pass other options to the base class (e.g. draft, titlepage)
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 
 % Load base class
-\LoadClass[a4paper,11pt, twoside]{article}
+\LoadClass[a4paper,\cxdoc@size,\cxdoc@sides]{article}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Package inclusion
@@ -137,17 +148,27 @@
 \pagestyle{fancy}
 \fancyhf{} % Clear default header and footer
 
+% Inner and outer positions: mirrored on odd/even pages when two-sided, left
+% and right otherwise (fancyhdr warns about E positions in one-sided mode)
+\if@twoside
+        \newcommand{\cxdoc@inner}{LO, RE}
+        \newcommand{\cxdoc@outer}{RO, LE}
+\else
+        \newcommand{\cxdoc@inner}{L}
+        \newcommand{\cxdoc@outer}{R}
+\fi
+
 % Header:
-%% L: Project
-%% R: Document ID Version
-\fancyhead[LO, RE]{\@project}
-\fancyhead[RO, LE]{\cxdoc@idversion}
+%% Inner: Project
+%% Outer: Document ID Version
+\fancyhead[\cxdoc@inner]{\@project}
+\fancyhead[\cxdoc@outer]{\cxdoc@idversion}
 
 % Footer:
-%% L: Document title
-%% R: pagination
-\fancyfoot[LO, RE]{\cxdoc@title}
-\fancyfoot[RO, LE]{Page {\thepage} of \cxdoc@totalpages}
+%% Inner: Document title
+%% Outer: pagination
+\fancyfoot[\cxdoc@inner]{\cxdoc@title}
+\fancyfoot[\cxdoc@outer]{Page {\thepage} of \cxdoc@totalpages}
 
 % Total pages: the last page before the back cover, saved in the .aux file by
 % \makebackcover, or LastPage if there is no back cover
