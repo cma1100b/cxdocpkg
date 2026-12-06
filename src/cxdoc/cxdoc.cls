@@ -78,6 +78,10 @@
 \newcommand{\@logo}{}
 \newcommand{\logo}[1]{\renewcommand{\@logo}{#1}}
 
+% Contact details for the back cover; lines can be split with \\
+\newcommand{\@contact}{}
+\newcommand{\contact}[1]{\renewcommand{\@contact}{#1}}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Title, author and date copies
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -223,7 +227,11 @@
                         \vspace{0.2cm}%
                 }
                 \ifdefempty{\cxdoc@date}{}{%
-                        {\footnotesize Generated on \cxdoc@date\par}%
+                        {\footnotesize \cxdoc@date\par}%
+                }
+                \ifdefempty{\@contact}{}{%
+                        \vspace{0.4cm}%
+                        {\footnotesize\@contact\par}%
                 }
         \end{center}
         \vspace{1cm}
