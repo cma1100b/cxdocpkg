@@ -170,9 +170,9 @@ git push --force-with-lease
 
 - Keep each pull request to **one logical change**, and open it against
   `dev`.
-- Write commit subjects in the imperative mood, at most ~72 characters (e.g.
-  `Add checkpoint environment to cxtrace`), with a body explaining *why* when
-  useful.
+- Write commit subjects in the imperative mood, at most ~72 characters,
+  with a body explaining *why* when useful. Following
+  [Conventional Commits](#conventional-commits) is recommended.
 - Keep commits small and self-contained; squash fixup commits before merging.
 - Reference related issues in the pull request description (e.g.
   `Closes #12`).
@@ -182,6 +182,35 @@ git push --force-with-lease
 > GitHub issue and pull request templates (`.github/ISSUE_TEMPLATE/` and
 > `.github/pull_request_template.md`) are planned and will be added in the
 > future.
+
+### Conventional Commits
+
+Commit messages should preferably follow
+[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+It is not mandatory (the first commits of the repository do not follow
+it), but it is recommended: the commit type maps directly to the
+[changelog](CHANGELOG.md) sections and to the [version](#versioning) bump.
+
+```text
+<type>[optional scope][!]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+Use the component as scope when the change affects only one, e.g.
+`feat(cxdoc): add \contact command` or `fix(cxtrace): …`.
+
+| Type                                        | Changelog section     | Version bump |
+| ------------------------------------------- | --------------------- | ------------ |
+| `feat`                                      | Added / Changed       | MINOR        |
+| `fix`                                       | Fixed                 | PATCH        |
+| `feat!`, `fix!`… or `BREAKING CHANGE:` footer | Changed / Removed   | MAJOR        |
+| `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore` | Usually none | None |
+
+While the project is in `0.x`, breaking changes bump the MINOR version
+instead of MAJOR.
 
 ## Code review checklist
 

@@ -17,6 +17,8 @@ and this project adheres to
 - cxdoc: the PDF title and author metadata are taken from `\title` and
   `\author` (hyperref `pdfusetitle`).
 - README: usage section for `cxdoc`.
+- CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
+  messages, with its mapping to changelog sections and version bumps.
 
 ### Changed
 
