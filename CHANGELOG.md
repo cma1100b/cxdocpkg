@@ -21,12 +21,12 @@ and this project adheres to
   messages, with its mapping to changelog sections and version bumps.
 - GitHub issue forms for bug reports and feature requests, and a pull
   request template with the code review checklist.
-- Makefile: `ENGINE=pdflatex|xelatex|lualatex`, `all-engines`, and `check`,
-  which fails on LaTeX, package and class warnings in the logs.
-- Docker image with the reference toolchain (TeX Live 2025), run with
-  `make docker`.
-- GitHub Actions workflow that builds and checks the examples with the
-  three engines.
+- `examples/Makefile`: `ENGINE=pdflatex|xelatex|lualatex`, `all-engines`,
+  and `check`, which fails on LaTeX, package and class warnings in the logs.
+- Docker image with the reference toolchain (TeX Live 2025). The root
+  `Makefile` builds it and builds and checks the examples inside it.
+- GitHub Actions workflow that builds and checks the examples in the Docker
+  image with the three engines.
 
 ### Changed
 
@@ -40,7 +40,8 @@ and this project adheres to
 - cxdoc: the "Page X of Y" count in the footer is no longer a link.
 - cxdoc: pages left blank by `\cleardoublepage` have no header or footer
   (`emptypage`).
-- Makefile: the examples are built into `build/<engine>/`.
+- The examples are built by `examples/Makefile` into
+  `examples/build/<engine>/`.
 - The example uses the neutral `example-image` from `mwe` as logo.
 
 ### Removed
