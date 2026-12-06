@@ -43,10 +43,3 @@ Each item states the component it affects and its status:
 - **Status**: Planned
 - **Proposal**: an image with the reference TeX toolchain, used to build the
   examples with the three engines in CI.
-
-### GitHub issue and pull request templates
-
-- **Status**: Planned
-- **Proposal**: `.github/ISSUE_TEMPLATE/` and
-  `.github/pull_request_template.md`, the latter based on the code review
-  checklist in [CONTRIBUTING.md](CONTRIBUTING.md).

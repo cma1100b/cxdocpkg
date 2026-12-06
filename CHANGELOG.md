@@ -19,6 +19,8 @@ and this project adheres to
 - README: usage section for `cxdoc`.
 - CONTRIBUTING: Conventional Commits 1.0.0 is recommended for commit
   messages, with its mapping to changelog sections and version bumps.
+- GitHub issue forms for bug reports and feature requests, and a pull
+  request template with the code review checklist.
 
 ### Changed
 

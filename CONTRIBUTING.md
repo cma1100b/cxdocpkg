@@ -29,7 +29,7 @@ merged.
 
 ## Reporting bugs
 
-Open a GitHub issue and include:
+Open a GitHub issue with the **Bug report** form, which asks for:
 
 1. Your TeX distribution and engine version (output of `lualatex --version`).
 2. A **minimal** `.tex` file that reproduces the problem.
@@ -41,9 +41,9 @@ Please search existing issues first to avoid duplicates.
 
 ## Suggesting features
 
-Open an issue describing the use case before starting any significant work,
-so the design can be discussed first. State which component the change
-affects:
+Open an issue with the **Feature request** form, describing the use case,
+before starting any significant work, so the design can be discussed first.
+State which component the change affects:
 
 - `cxdoc`: document class (page layout, cover, title and back pages, headers,
   etc.).
@@ -179,9 +179,9 @@ git push --force-with-lease
 - Go through the [code review checklist](#code-review-checklist) before
   requesting a review.
 
-> GitHub issue and pull request templates (`.github/ISSUE_TEMPLATE/` and
-> `.github/pull_request_template.md`) are planned and will be added in the
-> future.
+Issue forms live in `.github/ISSUE_TEMPLATE/` and the pull request template
+in `.github/pull_request_template.md`; the latter includes the
+[code review checklist](#code-review-checklist).
 
 ### Conventional Commits
 
