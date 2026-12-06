@@ -186,7 +186,7 @@
                 }
                 {\Huge\bfseries\cxdoc@title\par}
                 \vspace{0.4cm}
-                \rule{\textwidth}{1.5pt}
+                \noindent\rule{\textwidth}{1.5pt}
 
                 \vfill
 
