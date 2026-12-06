@@ -5,7 +5,11 @@
 
 FROM texlive/texlive:TL2025-historic
 
-# The repository is mounted here at run time (see `make docker`)
+# The base image ships without the XeLaTeX format, and it cannot be built at
+# run time because the build runs as a non-root user
+RUN fmtutil-sys --byfmt xelatex
+
+# The repository is mounted here at run time (see the root Makefile)
 WORKDIR /work
 
-CMD ["make", "all-engines", "check"]
+CMD ["make", "-C", "examples", "all-engines", "check"]
