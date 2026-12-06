@@ -32,8 +32,9 @@ cxdocpkg
 │   ├── pull_request_template.md
 │   └── workflows/build.yml   CI: build the examples
 ├── Dockerfile                reference TeX toolchain
-├── Makefile
+├── Makefile                  build the examples in Docker
 ├── examples
+│   ├── Makefile              build the examples locally
 │   └── cxdoc.tex
 └── src
     ├── cxdoc
