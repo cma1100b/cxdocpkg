@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- cxdoc: `\contact{…}` sets optional contact details, shown at the end of
+  the back cover. Lines can be split with `\\`.
+
 ### Changed
 
 - cxdoc: project metadata (`\project`, `\docid`, `\docversion`, `\client`)
