@@ -51,6 +51,8 @@
 \RequirePackage{etoolbox}
 \RequirePackage{fancyhdr}
 \RequirePackage{lastpage}
+% Pages left blank by \cleardoublepage get no header or footer
+\RequirePackage{emptypage}
 
 % Graphics
 \RequirePackage{graphicx}
@@ -144,10 +146,14 @@
 %% L: Document title
 %% R: pagination
 \fancyfoot[LO, RE]{\cxdoc@title}
-\fancyfoot[RO, LE]{Page {\thepage} of \pageref{LastPage}}
+\fancyfoot[RO, LE]{Page {\thepage} of \pageref*{LastPage}}
 
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
+
+% The plain style (used by \maketitle and other first pages) gets the same
+% header and footer instead of only the page number
+\fancypagestyle{plain}[fancy]{}
 
 % Clean style without headers/footers for cover and back cover pages
 \fancypagestyle{coverpage}{

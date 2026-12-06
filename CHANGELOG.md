@@ -15,6 +15,12 @@ and this project adheres to
 
 ### Changed
 
+- cxdoc: the `plain` page style (used by `\maketitle`) now has the same
+  header and footer as the rest of the document.
+- cxdoc: the "Page X of Y" count in the footer is no longer a link.
+- cxdoc: pages left blank by `\cleardoublepage` have no header or footer
+  (`emptypage`).
+
 - cxdoc: project metadata (`\project`, `\docid`, `\docversion`, `\client`)
   starts empty instead of placeholder values, and empty values are not
   printed on the cover, header or back cover.
