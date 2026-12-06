@@ -10,28 +10,39 @@ and this project adheres to
 
 ### Added
 
+- cxdoc: `\makecover` inserts an optional cover page with the document
+  metadata.
 - cxdoc: `\contact{…}` sets optional contact details, shown at the end of
   the back cover. Lines can be split with `\\`.
 - cxdoc: the PDF title and author metadata are taken from `\title` and
   `\author` (hyperref `pdfusetitle`).
+- README: usage section for `cxdoc`.
 
 ### Changed
 
+- cxdoc: `\maketitle` is no longer redefined; it is the standard `article`
+  command again. The former cover is now `\makecover`.
+- cxdoc: project metadata (`\project`, `\docid`, `\docversion`, `\client`)
+  starts empty instead of placeholder values, and empty values are not
+  printed on the cover, header or back cover.
 - cxdoc: the `plain` page style (used by `\maketitle`) now has the same
   header and footer as the rest of the document.
 - cxdoc: the "Page X of Y" count in the footer is no longer a link.
 - cxdoc: pages left blank by `\cleardoublepage` have no header or footer
   (`emptypage`).
 
-- cxdoc: project metadata (`\project`, `\docid`, `\docversion`, `\client`)
-  starts empty instead of placeholder values, and empty values are not
-  printed on the cover, header or back cover.
+### Removed
+
+- cxdoc: the class no longer loads packages it does not use: fonts
+  (`fontspec`, `unicode-math`, `libertine`, `inconsolata`), `inputenc`,
+  `fontenc`, `titlesec`, `appendix`, `booktabs`, `xcolor`, `listings`,
+  `subcaption`, `amsmath` and `pdfpages`. Documents that need them must
+  load them.
 
 ### Fixed
 
 - cxdoc: documents without `\title` or `\author` compile again; the footer
   and cover leave those fields empty.
-
 - cxdoc: the footer title, the cover and the back cover date are no longer
   empty after `\maketitle`; the class keeps its own copy of the title,
   author and date.
