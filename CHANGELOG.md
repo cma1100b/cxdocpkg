@@ -63,6 +63,7 @@ and this project adheres to
   empty after `\maketitle`; the class keeps its own copy of the title,
   author and date.
 - cxdoc: `\makecover` no longer fails when no `\logo` is given.
+- cxdoc: the back cover is no longer counted in the "Page X of Y" total.
 - cxdoc: the rule under the cover title no longer overflows the margin.
 
 ## [v0.1.0] - 2026-11-23
