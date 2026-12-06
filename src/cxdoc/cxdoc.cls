@@ -205,25 +205,32 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contact block
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% The contact details (\contact) as normal, left-aligned text, typeset where
+% it is called (e.g. at the end of a two-column document). Prints nothing if
+% \contact is empty.
+\newcommand{\makecontact}{%
+        \ifdefempty{\@contact}{}{%
+                \begin{flushleft}
+                        \@contact
+                \end{flushleft}%
+        }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Backcover page
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Contact block: the back cover details, typeset where it is called, with no
-% page break, page style or positioning (e.g. at the end of a two-column
-% document). Prints nothing if all the details are empty.
-\newcommand{\makecontact}{%
-        \ifboolexpr{test {\ifdefempty{\@project}}
-                and test {\ifdefempty{\@docid}}
-                and test {\ifdefempty{\@docversion}}
-                and test {\ifdefempty{\@client}}
-                and test {\ifdefempty{\cxdoc@date}}
-                and test {\ifdefempty{\@contact}}}{}{\cxdoc@contact}%
-}
-
-\newcommand{\cxdoc@contact}{%
+\newcommand{\makebackcover}{%
+        \clearpage
+        \thispagestyle{coverpage}
+        \sffamily
+        \null
+        \vfill
         \begin{center}
-                \sffamily
-                \rule{0.6\linewidth}{0.5pt}\par
+                \rule{0.6\textwidth}{0.5pt}\par
                 \vspace{0.4cm}
                 \ifdefempty{\@project}{}{%
                         {\small\bfseries\@project\par}%
@@ -249,14 +256,6 @@
                         {\footnotesize\@contact\par}%
                 }
         \end{center}
-}
-
-\newcommand{\makebackcover}{%
-        \clearpage
-        \thispagestyle{coverpage}
-        \null
-        \vfill
-        \makecontact
         \vspace{1cm}
 }
 

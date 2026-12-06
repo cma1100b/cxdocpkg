@@ -75,11 +75,10 @@ Every field is optional; empty fields are not printed.
 | `\docversion{…}`   | Cover, header, back cover        |
 | `\client{…}`       | Cover, back cover                |
 | `\logo{<file>}`    | Cover                            |
-| `\contact{…}`      | Back cover (lines split by `\\`) |
+| `\contact{…}`      | Back cover, `\makecontact`       |
 
-`\makecontact` shows the same data as the back cover. `\title`, `\author`
-and `\date` are the standard commands; the class keeps a copy of their
-values, so they are still available after `\maketitle`.
+`\title`, `\author` and `\date` are the standard commands; the class keeps
+a copy of their values, so they are still available after `\maketitle`.
 
 #### Cover and back cover
 
@@ -88,7 +87,7 @@ values, so they are still available after `\maketitle`.
 | `\makecover`     | Cover page, without header or footer           |
 | `\maketitle`     | Standard `article` title                       |
 | `\makebackcover` | Back cover on a new page, with the metadata    |
-| `\makecontact`   | Back cover metadata in place, without new page |
+| `\makecontact`   | Contact details as normal text, in place       |
 
 Combine them as needed:
 
