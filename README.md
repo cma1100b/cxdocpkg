@@ -82,12 +82,16 @@ a copy of their values, so they are still available after `\maketitle`.
 
 #### Cover and back cover
 
-| Command          | Result                                         |
-| ---------------- | ---------------------------------------------- |
-| `\makecover`     | Cover page, without header or footer           |
-| `\maketitle`     | Standard `article` title                       |
-| `\makebackcover` | Back cover on a new page, with the metadata    |
-| `\makecontact`   | Contact details as normal text, in place       |
+| Command                  | Result                                        |
+| ------------------------ | --------------------------------------------- |
+| `\makecover`             | Cover page, without header or footer          |
+| `\maketitle`             | Standard `article` title                      |
+| `\makebackcover[<text>]` | Back cover page: metadata and optional text   |
+| `\makecontact`           | Contact details as normal text, in place      |
+
+In two-sided documents (the default), `\makecover` adds a blank page after
+the cover, so page 1 is a right-hand page, and the back cover always goes
+on a left-hand page. The back cover is not counted in the footer page total.
 
 Combine them as needed:
 
