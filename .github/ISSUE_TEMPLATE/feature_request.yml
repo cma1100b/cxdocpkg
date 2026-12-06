@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: MIT
+
+name: Feature request
+description: Suggest a new feature or an improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please open the issue before starting any significant work, so the
+        design can be discussed first. See CONTRIBUTING.md for more details.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which class or package would the change affect?
+      options:
+        - cxdoc (document class)
+        - cxtrace (traceability package)
+        - New package
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: The problem you want to solve, or the document you need.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: >-
+        How it could work, for example the commands or options you would
+        use.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other solutions or workarounds you have considered.
