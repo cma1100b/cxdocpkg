@@ -16,8 +16,6 @@ jobs:
   build:
     name: Build (${{ matrix.engine }})
     runs-on: ubuntu-latest
-    # Same image as the Dockerfile; keep both tags in sync
-    container: texlive/texlive:TL2025-historic
     strategy:
       fail-fast: false
       matrix:
@@ -25,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build examples
-        run: make ENGINE=${{ matrix.engine }}
+      - name: Build Docker image
+        run: make image
 
-      - name: Check logs for warnings
-        run: make check
+      - name: Build and check examples in Docker
+        run: make examples ENGINES=${{ matrix.engine }}
 
       # actions/upload-artifact v7.0.2
       - name: Upload PDFs
@@ -37,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: examples-${{ matrix.engine }}
-          path: build/${{ matrix.engine }}/*.pdf
+          path: examples/build/${{ matrix.engine }}/*.pdf
