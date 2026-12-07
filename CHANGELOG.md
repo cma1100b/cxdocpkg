@@ -16,6 +16,8 @@ and this project adheres to
 
 ### Changed
 
+- The usage of each class and package is documented in its own README in
+  `src/<name>/`; the main README links to them.
 - CONTRIBUTING: releases reach `main` through a pull request from `dev`
   with a merge commit, which is tagged; `dev` keeps the linear history.
 
