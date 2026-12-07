@@ -169,29 +169,36 @@ directly; every change goes through a pull request.
 
 | Branch | Purpose                                             | Tags         |
 | ------ | --------------------------------------------------- | ------------ |
-| `dev`  | Integration branch. All work is merged here first.  | `vX.Y.Z-rcN` |
-| `main` | Stable branch. Only contains approved releases.     | `vX.Y.Z`     |
+| `dev`  | Integration branch, with the full linear history.   | `vX.Y.Z-rcN` |
+| `main` | Default branch. Only receives releases.             | `vX.Y.Z`     |
+
+`main` is the default branch, so anyone who clones the repository gets the
+latest release. `git log --first-parent main` lists only the releases.
 
 Workflow:
 
-1. Create a branch from `dev`, named `feature/<short-name>` or
-   `fix/<short-name>`.
+1. Create a branch from `dev`, named after the change type, e.g.
+   `feat/<short-name>`, `fix/<short-name>` or `docs/<short-name>`.
 2. Before merging, rebase it onto the latest `dev`.
 3. Merge into `dev` **fast-forward only**, keeping a linear history.
 4. When `dev` is ready for a release, tag a release candidate on `dev`:
    `vX.Y.Z-rcN` (e.g. `v0.2.0-rc1`, `v0.2.0-rc2`, ...).
-5. Once a release candidate is validated, fast-forward `main` to that commit
-   and tag it as the release: `vX.Y.Z`.
+5. Once a release candidate is validated, prepare the release on `dev` with
+   a `chore(release): vX.Y.Z` commit (versions in `\Provides…` and the
+   changelog section).
+6. Open a pull request from `dev` to `main` and merge it with a **merge
+   commit**. Tag that merge commit as the release: `vX.Y.Z`.
 
 ```text
-feature/foo     o---o
+feat/foo        o---o
                /     \  (rebase + fast-forward)
-dev  ---o-----o-------o---o---o
-                          |   |
-                   v0.2.0-rc1 v0.2.0-rc2
-                              |  (fast-forward once approved)
-main ---o---------------------o
-                            v0.2.0
+dev  ---o-----o-------o---o---o---o
+                          |   |   |
+                 v0.2.0-rc1   |   chore(release): v0.2.0
+                     v0.2.0-rc2    \
+                                    \  (pull request, merge commit)
+main ---o----------------------------o
+                                   v0.2.0
 ```
 
 Typical commands for keeping your branch up to date:

@@ -14,6 +14,11 @@ and this project adheres to
   revision and `\makerevisions` prints the table where it is called. With
   `cxdoc`, it warns if the last revision is not the `\docversion`.
 
+### Changed
+
+- CONTRIBUTING: releases reach `main` through a pull request from `dev`
+  with a merge commit, which is tagged; `dev` keeps the linear history.
+
 ## [v0.2.0] - 2026-12-07
 
 ### Added
