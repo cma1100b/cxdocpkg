@@ -32,8 +32,8 @@ Closes #
 - [ ] **Dependencies**: any new `\RequirePackage` is justified and available
       in a standard TeX Live installation.
 - [ ] **Single responsibility**: the change belongs to the component it
-      touches (`cxdoc` for layout and style, `cxtrace` for traceability
-      items).
+      touches (`cxdoc` for layout and style, `cxrev` for the revision
+      history, `cxtrace` for traceability items).
 - [ ] **Documented**: `README.md` and `examples/` are updated for user-facing
       changes.
 - [ ] **Licensed**: SPDX identifiers are correct; new `.cls`/`.sty` files

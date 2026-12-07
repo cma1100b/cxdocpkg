@@ -17,6 +17,7 @@ body:
       description: Which class or package would the change affect?
       options:
         - cxdoc (document class)
+        - cxrev (revision history package)
         - cxtrace (traceability package)
         - New package
         - Other / not sure
