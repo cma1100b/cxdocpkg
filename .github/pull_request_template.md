@@ -34,8 +34,8 @@ Closes #
 - [ ] **Single responsibility**: the change belongs to the component it
       touches (`cxdoc` for layout and style, `cxrev` for the revision
       history, `cxtrace` for traceability items).
-- [ ] **Documented**: `README.md` and `examples/` are updated for user-facing
-      changes.
+- [ ] **Documented**: the package `README.md` and `examples/` are updated
+      for user-facing changes.
 - [ ] **Licensed**: SPDX identifiers are correct; new `.cls`/`.sty` files
       include the copyright and maintainer blocks.
 - [ ] **Versioned**: the `\Provides…` date and version are updated if

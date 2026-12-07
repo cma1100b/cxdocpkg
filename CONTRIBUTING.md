@@ -24,7 +24,8 @@ merged.
 
 - **Report bugs** you find when using the class or packages.
 - **Suggest features** or improvements to the document style.
-- **Improve documentation and examples** in `README.md` and `examples/`.
+- **Improve documentation and examples**: the package READMEs in `src/`
+  and the documents in `examples/`.
 - **Contribute code** to the LaTeX class and packages in `src/`.
 
 ## Reporting bugs
@@ -109,7 +110,7 @@ kept as build artifacts.
 
 | Path          | Contents                                                |
 | ------------- | ------------------------------------------------------- |
-| `src/<name>/` | One directory per class or package (`<name>.cls/.sty`). |
+| `src/<name>/` | One directory per class or package, with its README.    |
 | `examples/`   | Example documents, also used to check the build.        |
 | `LICENSES/`   | Full texts of the licenses used in the project.         |
 
@@ -125,7 +126,9 @@ See the [README](README.md#structure) for the full tree.
   `.cls`/`.sty` files must also include the copyright notice, LPPL statement
   and maintainer block used in the existing files.
 - Each class or package lives in its own directory: `src/<name>/<name>.cls`
-  or `src/<name>/<name>.sty`.
+  or `src/<name>/<name>.sty`, with a `README.md` that documents its usage.
+  The main `README.md` only links to them, so it does not grow with each
+  package.
 - The name in `\ProvidesClass`/`\ProvidesPackage` must match the file name.
 - Internal macros contain `@` and are prefixed with the package name (e.g.
   `\cxdoc@title`, `\cxtrace@id`) to avoid clashes.
@@ -280,8 +283,8 @@ reviewers verify them during the review.
 - [ ] **Single responsibility**: the change belongs to the component it
       touches (`cxdoc` for layout and style, `cxrev` for the revision
       history, `cxtrace` for traceability items).
-- [ ] **Documented**: `README.md` and `examples/` are updated for user-facing
-      changes.
+- [ ] **Documented**: the package `README.md` and `examples/` are updated
+      for user-facing changes.
 - [ ] **Licensed**: SPDX identifiers are correct; new `.cls`/`.sty` files
       include the copyright and maintainer blocks.
 - [ ] **Versioned**: the `\Provides…` date and version are updated if
