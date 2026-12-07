@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- cxrev: new package for the revision history. `\revision` records each
+  revision and `\makerevisions` prints the table where it is called. With
+  `cxdoc`, it warns if the last revision is not the `\docversion`.
+
 ## [v0.2.0] - 2026-12-07
 
 ### Added

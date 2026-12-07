@@ -1,0 +1,98 @@
+% SPDX-License-Identifier: LPPL-1.3c
+%
+% Revision history for CX documents: \revision records each revision and
+% \makerevisions prints the table where it is called. Works with any class;
+% with cxdoc it also checks the last revision against \docversion.
+%
+%% Copyright (c) 2026 Carlos Madrid
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   https://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainer of this work is Carlos Madrid.
+%%
+%% This work consists of the cxrev.sty file.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cxrev}[2026/12/07 v0.3.0-rc1 CX revision history]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Package inclusion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \gappto, \ifdefempty, \ifdefstrequal
+\RequirePackage{etoolbox}
+
+% Table that can break across pages, with a wrapping column for the changes
+\RequirePackage{xltabular}
+\RequirePackage{booktabs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Labels
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Redefine them to change the language, e.g.
+% \renewcommand{\revisionsname}{Historial de revisiones}
+\newcommand{\revisionsname}{Revision history}
+\newcommand{\revisionversionname}{Version}
+\newcommand{\revisionchangesname}{Changes}
+\newcommand{\revisiondatename}{Date}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Revisions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Table rows and version of the last revision
+\newcommand{\cxrev@rows}{}
+\newcommand{\cxrev@last}{}
+
+% \revision{<version>}{<changes>}{<date>}: in the preamble or the document,
+% in chronological order (the last one is the current version)
+\NewDocumentCommand{\revision}{m +m m}{%
+        \gappto\cxrev@rows{#1 & #2 & #3 \\}%
+        \gdef\cxrev@last{#1}%
+}
+
+% \makerevisions: unnumbered section with the table, where it is called.
+% It uses a longtable, so it cannot be used in two-column mode.
+\NewDocumentCommand{\makerevisions}{}{%
+        \ifdefempty{\cxrev@rows}{%
+                \PackageWarning{cxrev}{\string\makerevisions\space without
+                        any \string\revision}%
+        }{%
+                \section*{\revisionsname}%
+                \begin{xltabular}{\linewidth}{@{}l X l@{}}
+                        \toprule
+                        \textbf{\revisionversionname} &
+                                \textbf{\revisionchangesname} &
+                                \textbf{\revisiondatename} \\
+                        \midrule
+                        \endhead
+                        \cxrev@rows
+                        \bottomrule
+                \end{xltabular}%
+        }%
+}
+
+% With cxdoc, warn if the last revision is not the document version
+\AtEndDocument{%
+        \ifcsdef{@docversion}{%
+                \ifboolexpr{test {\ifdefempty{\cxrev@last}}
+                        or test {\ifdefempty{\@docversion}}}{}{%
+                        \ifdefstrequal{\cxrev@last}{\@docversion}{}{%
+                                \PackageWarningNoLine{cxrev}{The last
+                                        revision (\cxrev@last) is not the
+                                        document version (\@docversion)}%
+                        }%
+                }%
+        }{}%
+}
+
+\endinput
