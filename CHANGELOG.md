@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-07
+
 ### Added
 
 - cxdoc: `\makecover` inserts an optional cover page with the document
