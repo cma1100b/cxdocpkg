@@ -1,28 +1,25 @@
 # SPDX-License-Identifier: MIT
+#
+# Builds the Docker image with the reference TeX toolchain and runs the
+# examples build (examples/Makefile) inside it.
 
-TEX       = latexmk
-TEXFLAGS  = -lualatex -quiet -interaction=nonstopmode -file-line-error
+DOCKER   ?= docker
+IMAGE    ?= cxdocpkg
+ENGINES  ?= pdflatex xelatex lualatex
 
-CFGD      = src
-OBJD      = build
-SRCD      = examples
+.PHONY: all image examples clean
 
-export TEXINPUTS := $(CFGD)//:
+all: examples
 
-STYF      =
-CLSF      = $(CFGD)/cxdoc/cxdoc.cls
+image:
+	$(DOCKER) build -t $(IMAGE) .
 
-SRCS     := $(wildcard $(SRCD)/*.tex)
-OBJS     := $(SRCS:$(SRCD)/%.tex=$(OBJD)/%.pdf)
-
-.PHONY: all clean
-
-all: $(OBJS)
-
-$(OBJD)/%.pdf: $(SRCD)/%.tex $(CLSF) $(STYF)
-	mkdir -p $(dir $@)
-	$(TEX) $(TEXFLAGS) -output-directory=$(OBJD) $<
+# Build and check the examples in the container, as the current user so that
+# examples/build/ is not owned by root
+examples: image
+	$(DOCKER) run --rm -v "$(CURDIR)":/work -u "$$(id -u):$$(id -g)" \
+		-e HOME=/tmp $(IMAGE) \
+		make -C examples ENGINES="$(ENGINES)" all-engines check
 
 clean:
-	$(TEX) -C $(SRCS)
-	rm -rf $(OBJD)
+	$(MAKE) -C examples clean

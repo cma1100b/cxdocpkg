@@ -1,8 +1,9 @@
 % SPDX-License-Identifier: LPPL-1.3c
 %
 % Document class for the CX project.
-% It extends the Article class to standarize the page format, cover page, back
-% page and title page of all the ducuments of the CX project.
+% It extends the article class with a common page layout, header and footer,
+% and optional helpers for a cover page (\makecover) and a back cover
+% (\makebackcover). Standard commands such as \maketitle are not redefined.
 %
 %% Copyright (c) 2026 Carlos Madrid
 %%
@@ -21,26 +22,35 @@
 %% This work consists of the cxdoc.cls file.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{cxdoc}[2026/11/22 v0.1.0 CX Project document class]
+\ProvidesClass{cxdoc}[2026/12/07 v0.2.0 CX Project document class]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Base class and options
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Pass unknown options to the base class (e.g. draft, twoside)
+% Defaults (11pt, two-sided) that the document options can change. article
+% processes its options in declaration order, not in the given order, so
+% passing both twoside and oneside would always give twoside.
+\newcommand{\cxdoc@size}{11pt}
+\newcommand{\cxdoc@sides}{twoside}
+\DeclareOption{10pt}{\renewcommand{\cxdoc@size}{10pt}}
+\DeclareOption{11pt}{\renewcommand{\cxdoc@size}{11pt}}
+\DeclareOption{12pt}{\renewcommand{\cxdoc@size}{12pt}}
+\DeclareOption{oneside}{\renewcommand{\cxdoc@sides}{oneside}}
+\DeclareOption{twoside}{\renewcommand{\cxdoc@sides}{twoside}}
+
+% Pass other options to the base class (e.g. draft, titlepage)
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 
 % Load base class
-\LoadClass[a4paper,11pt, twoside]{article}
+\LoadClass[a4paper,\cxdoc@size,\cxdoc@sides]{article}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Package inclusion
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Core and layout
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
 \RequirePackage[
         top=2.5cm,
         bottom=2.5cm,
@@ -50,54 +60,86 @@
 ]{geometry}
 
 % Structure
-\RequirePackage{titlesec}
-\RequirePackage[titletoc]{appendix}
 \RequirePackage{etoolbox}
 \RequirePackage{fancyhdr}
 \RequirePackage{lastpage}
-\RequirePackage{booktabs}
+% Pages left blank by \cleardoublepage get no header or footer
+\RequirePackage{emptypage}
 
 % Graphics
 \RequirePackage{graphicx}
-\RequirePackage{xcolor}
-
-% Fonts
-\RequirePackage{fontspec}
-\RequirePackage{unicode-math}
-\RequirePackage{libertine}
-\RequirePackage{inconsolata}
-
-% Code
-\RequirePackage{listings}
 
 % Captions
 \RequirePackage{caption}
-\RequirePackage{subcaption}
-
-% Mathem
-\RequirePackage{amsmath}
-
-% PDF
-\RequirePackage[final]{pdfpages}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Project metadata definitions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\@project}{Project Name}
+% All metadata is optional: it starts empty and empty values are not printed
+\newcommand{\@project}{}
 \newcommand{\project}[1]{\renewcommand{\@project}{#1}}
 
-\newcommand{\@docid}{PRJ-DOC-001}
+\newcommand{\@docid}{}
 \newcommand{\docid}[1]{\renewcommand{\@docid}{#1}}
 
-\newcommand{\@docversion}{v1.0}
+\newcommand{\@docversion}{}
 \newcommand{\docversion}[1]{\renewcommand{\@docversion}{#1}}
 
-\newcommand{\@client}{Client / Organization}
+\newcommand{\@client}{}
 \newcommand{\client}[1]{\renewcommand{\@client}{#1}}
 
 \newcommand{\@logo}{}
 \newcommand{\logo}[1]{\renewcommand{\@logo}{#1}}
+
+% Contact details for the back cover; lines can be split with \\
+\newcommand{\@contact}{}
+\newcommand{\contact}[1]{\renewcommand{\@contact}{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title, author and date copies
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \maketitle clears the values, so to use them we need to redefine them and make
+% a hook so that other commands can reuse them
+
+\def\cxdoc@title{}
+\def\cxdoc@author{}
+\def\cxdoc@date{}
+
+% This are kept for \maketitle, but the class copies them as empty values.
+\let\cxdoc@notitle\@title
+\let\cxdoc@noauthor\@author
+
+\newcommand{\cxdoc@savetitle}{%
+        \ifx\@title\cxdoc@notitle
+                \def\cxdoc@title{}%
+        \else
+                \let\cxdoc@title\@title
+        \fi
+        \ifx\@author\cxdoc@noauthor
+                \def\cxdoc@author{}%
+        \else
+                \let\cxdoc@author\@author
+        \fi
+        \let\cxdoc@date\@date
+}
+
+% "<ID> <version>", without the space when one of them is empty
+\newcommand{\cxdoc@idversion}{%
+        \@docid
+        \ifboolexpr{test {\ifdefempty{\@docid}}
+                or test {\ifdefempty{\@docversion}}}{}{\ }%
+        \@docversion
+}
+
+% \cxdoc@coverrow{<label>}{<macro>}: cover table row, only if not empty
+\newcommand{\cxdoc@coverrow}[2]{%
+        \ifdefempty{#2}{}{\textbf{#1:} & #2 \\}%
+}
+
+\AddToHook{begindocument/end}{\cxdoc@savetitle}
+\AddToHook{cmd/maketitle/before}{\cxdoc@savetitle}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Headers and footers
@@ -106,20 +148,46 @@
 \pagestyle{fancy}
 \fancyhf{} % Clear default header and footer
 
+% Inner and outer positions: mirrored on odd/even pages when two-sided, left
+% and right otherwise (fancyhdr warns about E positions in one-sided mode)
+\if@twoside
+        \newcommand{\cxdoc@inner}{LO, RE}
+        \newcommand{\cxdoc@outer}{RO, LE}
+\else
+        \newcommand{\cxdoc@inner}{L}
+        \newcommand{\cxdoc@outer}{R}
+\fi
+
 % Header:
-%% L: Project
-%% R: Document ID Version
-\fancyhead[LO, RE]{\@project}
-\fancyhead[RO, LE]{{\@docid} {\@docversion}}
+%% Inner: Project
+%% Outer: Document ID Version
+\fancyhead[\cxdoc@inner]{\@project}
+\fancyhead[\cxdoc@outer]{\cxdoc@idversion}
 
 % Footer:
-%% L: Document title
-%% R: pagination
-\fancyfoot[LO, RE]{\@title}
-\fancyfoot[RO, LE]{Page {\thepage} of \pageref{LastPage}}
+%% Inner: Document title
+%% Outer: pagination
+\fancyfoot[\cxdoc@inner]{\cxdoc@title}
+\fancyfoot[\cxdoc@outer]{Page {\thepage} of \cxdoc@totalpages}
+
+% Total pages: the last page before the back cover, saved in the .aux file by
+% \makebackcover, or LastPage if there is no back cover
+\newcommand{\cxdoc@lastshipped}{0}
+\AddToHook{shipout/before}{\xdef\cxdoc@lastshipped{\the\c@page}}
+\newcommand{\cxdoc@totalpages}{%
+        \ifdefined\cxdoc@lastpage
+                \cxdoc@lastpage
+        \else
+                \pageref*{LastPage}%
+        \fi
+}
 
 \renewcommand{\headrulewidth}{0.4pt}
-% \renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% The plain style (used by \maketitle and other first pages) gets the same
+% header and footer instead of only the page number
+\fancypagestyle{plain}[fancy]{}
 
 % Clean style without headers/footers for cover and back cover pages
 \fancypagestyle{coverpage}{
@@ -129,62 +197,130 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Cover and Title pages
+% Cover page
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\renewcommand{\maketitle}{
+% \cxdoc@warnempty{<macro>}{<command>}: warn if a field the cover needs to
+% identify the document is empty (a warning, never an error)
+\newcommand{\cxdoc@warnempty}[2]{%
+        \ifdefempty{#1}{%
+                \ClassWarning{cxdoc}{No #2 given; the cover will not show
+                        it}%
+        }{}%
+}
+
+\newcommand{\makecover}{
+        \cxdoc@warnempty{\cxdoc@title}{\string\title}
+        \cxdoc@warnempty{\@docid}{\string\docid}
+        \cxdoc@warnempty{\@docversion}{\string\docversion}
         \begin{titlepage}
                 \thispagestyle{coverpage}
                 \sffamily
 
-                % Optional logo in the top-right corner
-                % \begin{flushright}
-                %         \ifx\@logo\@empty
-                %         \else
-                %                 \includegraphics[height=1.8cm]{\@logo}
-                %         \fi
-                % \end{flushright}
+                \begin{flushright}
+                        \ifdefempty{\@logo}{}{%
+                                \includegraphics[height=1.8cm]{\@logo}%
+                        }
+                \end{flushright}
 
                 \vspace{2cm}
 
-                % {\large\bfseries\MakeUppercase{\@project}\par}
-                {\large\bfseries\@project\par}
-                \vspace{0.5cm}
-                {\Huge\bfseries\@title\par}
+                \ifdefempty{\@project}{}{%
+                        {\large\bfseries\@project\par}%
+                        \vspace{0.5cm}%
+                }
+                {\Huge\bfseries\cxdoc@title\par}
                 \vspace{0.4cm}
-                \rule{\textwidth}{1.5pt}
+                \noindent\rule{\textwidth}{1.5pt}
 
                 \vfill
 
                 % Metadata summary block on the cover page
                 \begin{tabular}{@{}ll@{}}
-                        \textbf{Document ID:} & \@docid \\
-                        \textbf{Version:}     & \@docversion \\
-                        \textbf{Client:}      & \@client \\
-                        \textbf{Author:}      & \@author \\
-                        \textbf{Date:}        & \@date \\
+                        \cxdoc@coverrow{Document ID}{\@docid}
+                        \cxdoc@coverrow{Version}{\@docversion}
+                        \cxdoc@coverrow{Client}{\@client}
+                        \cxdoc@coverrow{Author}{\cxdoc@author}
+                        \cxdoc@coverrow{Date}{\cxdoc@date}
                 \end{tabular}
 
                 \vspace{1cm}
         \end{titlepage}
+        % Two-sided: blank back of the cover, so page 1 is a right-hand page
+        \if@twoside\cxdoc@blankpage\fi
         \setcounter{page}{1}
 }
 
+% Empty page with no header or footer
+\newcommand{\cxdoc@blankpage}{%
+        \null
+        \thispagestyle{empty}%
+        \clearpage
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Back Cover
+% Contact block
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\makebackcover}{%
+% The contact details (\contact) as normal, left-aligned text, typeset where
+% it is called (e.g. at the end of a two-column document). Prints nothing if
+% \contact is empty.
+\newcommand{\makecontact}{%
+        \ifdefempty{\@contact}{}{%
+                \begin{flushleft}
+                        \noindent\rule{\linewidth}{0.5pt}
+                        \@contact
+                \end{flushleft}%
+        }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Backcover page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \makebackcover[<text>]: the optional text (e.g. a license or legal notice)
+% goes under the metadata
+\newcommand{\makebackcover}[1][]{%
         \clearpage
+        % The back cover is not counted in the footer page total
+        \immediate\write\@auxout{%
+                \gdef\string\cxdoc@lastpage{\cxdoc@lastshipped}}%
+        % Two-sided: the back cover goes on a left-hand (even) page
+        \if@twoside\ifodd\c@page\cxdoc@blankpage\fi\fi
         \thispagestyle{coverpage}
         \sffamily
         \null
         \vfill
         \begin{center}
-                \rule{0.6\textwidth}{0.5pt}\\[0.4cm]
-                {\small\bfseries\@project}\\[0.2cm]
-                {\footnotesize{{\@docid} {\@docversion} | {\@client}}}\\[0.2cm]
-                {\footnotesize{Generated on {\@date}}}
+                \rule{0.6\textwidth}{0.5pt}\par
+                \vspace{0.4cm}
+                \ifdefempty{\@project}{}{%
+                        {\small\bfseries\@project\par}%
+                        \vspace{0.2cm}%
+                }
+                \ifboolexpr{test {\ifdefempty{\@docid}}
+                        and test {\ifdefempty{\@docversion}}
+                        and test {\ifdefempty{\@client}}}{}{%
+                        {\footnotesize
+                                \cxdoc@idversion
+                                \ifboolexpr{(test {\ifdefempty{\@docid}}
+                                        and test {\ifdefempty{\@docversion}})
+                                        or test {\ifdefempty{\@client}}}%
+                                        {}{\ | }%
+                                \@client\par}%
+                        \vspace{0.2cm}%
+                }
+                \ifdefempty{\cxdoc@date}{}{%
+                        {\footnotesize \cxdoc@date\par}%
+                }
+                \ifdefempty{\@contact}{}{%
+                        \vspace{0.4cm}%
+                        {\footnotesize\@contact\par}%
+                }
+                \ifblank{#1}{}{%
+                        \vspace{0.4cm}%
+                        {\footnotesize #1\par}%
+                }
         \end{center}
         \vspace{1cm}
 }
@@ -193,7 +329,8 @@
 % Endload
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Load hyperref near the end of the class to avoid package conflicts
-\RequirePackage[hidelinks]{hyperref}
+% Load hyperref near the end of the class to avoid package conflicts.
+% pdfusetitle fills the PDF title and author from \title and \author.
+\RequirePackage[hidelinks, pdfusetitle]{hyperref}
 
 \endinput

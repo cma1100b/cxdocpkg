@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+
+# The image copies nothing: the repository is mounted at run time
+*
