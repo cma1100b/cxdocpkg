@@ -15,7 +15,7 @@ release each:
 
 | Release  | Content                                    |
 | -------- | ------------------------------------------ |
-| `v0.3.0` | `cxrev` (in progress, see the changelog)   |
+| `v0.3.0` | `cxrev` (released)                         |
 | `v0.4.0` | [`cxtrace`](#cxtrace-traceability-items)   |
 
 ## Document class (`cxdoc`)

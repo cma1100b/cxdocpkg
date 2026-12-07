@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-07
+
 ### Added
 
 - cxrev: new package for the revision history. `\revision` records each
