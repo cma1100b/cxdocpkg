@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- `examples/Makefile` rebuilds the examples when a package or an included
+  file changes, not only the class.
+
 ## [v0.3.0] - 2026-12-07
 
 ### Added
