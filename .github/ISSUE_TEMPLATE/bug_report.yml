@@ -17,6 +17,7 @@ body:
       description: Which class or package is affected?
       options:
         - cxdoc (document class)
+        - cxrev (revision history package)
         - cxtrace (traceability package)
         - Other / not sure
     validations:

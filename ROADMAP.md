@@ -15,7 +15,7 @@ release each:
 
 | Release  | Content                                    |
 | -------- | ------------------------------------------ |
-| `v0.3.0` | [`cxrev`](#cxrev-revision-history)         |
+| `v0.3.0` | `cxrev` (released)                         |
 | `v0.4.0` | [`cxtrace`](#cxtrace-traceability-items)   |
 
 ## Document class (`cxdoc`)
@@ -27,15 +27,6 @@ release each:
   the cover. Postponed until the cover design is defined.
 
 ## New packages
-
-### `cxrev`: revision history
-
-- **Status**: Planned for `v0.3.0`
-- **Proposal**: `\revision{<version>}{<changes>}{<date>}` to record each
-  revision and `\makerevisions` to print the table where the author wants
-  it, with a warning when the last revision does not match `\docversion`.
-  Used by almost every document, but it is a helper, not part of the page
-  layout, so it lives in a package instead of the class.
 
 ### `cxtrace`: traceability items
 

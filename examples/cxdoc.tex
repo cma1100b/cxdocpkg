@@ -7,7 +7,11 @@
 \documentclass{cxdoc}
 
 \usepackage[english]{babel}
+\usepackage[yyyymmdd]{datetime}
 \usepackage{blindtext}
+\usepackage{cxrev}
+
+\renewcommand{\dateseparator}{-}
 
 % Document metadata (feeds cover, headers, footers, contact block and back
 % cover)
@@ -22,6 +26,12 @@
 \author{Carlos Madrid}
 \date{\today}
 
+% Revision history (cxrev), oldest first; the last one should match
+% \docversion
+\revision{v0.1}{Draft for internal review}{2026-11-23}
+\revision{v1.0}{First release, with the comments of the internal review
+        applied}{\today}
+
 \begin{document}
 
 \makecover
@@ -30,6 +40,8 @@
 \begin{abstract}
 \blindtext
 \end{abstract}
+
+\makerevisions
 
 \tableofcontents
 \newpage

@@ -24,7 +24,8 @@ merged.
 
 - **Report bugs** you find when using the class or packages.
 - **Suggest features** or improvements to the document style.
-- **Improve documentation and examples** in `README.md` and `examples/`.
+- **Improve documentation and examples**: the package READMEs in `src/`
+  and the documents in `examples/`.
 - **Contribute code** to the LaTeX class and packages in `src/`.
 
 ## Reporting bugs
@@ -47,6 +48,7 @@ State which component the change affects:
 
 - `cxdoc`: document class (page layout, cover, title and back pages, headers,
   etc.).
+- `cxrev`: revision history.
 - `cxtrace`: traceability items (requirements, tests, test results,
   checkpoints).
 
@@ -108,7 +110,7 @@ kept as build artifacts.
 
 | Path          | Contents                                                |
 | ------------- | ------------------------------------------------------- |
-| `src/<name>/` | One directory per class or package (`<name>.cls/.sty`). |
+| `src/<name>/` | One directory per class or package, with its README.    |
 | `examples/`   | Example documents, also used to check the build.        |
 | `LICENSES/`   | Full texts of the licenses used in the project.         |
 
@@ -124,7 +126,9 @@ See the [README](README.md#structure) for the full tree.
   `.cls`/`.sty` files must also include the copyright notice, LPPL statement
   and maintainer block used in the existing files.
 - Each class or package lives in its own directory: `src/<name>/<name>.cls`
-  or `src/<name>/<name>.sty`.
+  or `src/<name>/<name>.sty`, with a `README.md` that documents its usage.
+  The main `README.md` only links to them, so it does not grow with each
+  package.
 - The name in `\ProvidesClass`/`\ProvidesPackage` must match the file name.
 - Internal macros contain `@` and are prefixed with the package name (e.g.
   `\cxdoc@title`, `\cxtrace@id`) to avoid clashes.
@@ -168,29 +172,36 @@ directly; every change goes through a pull request.
 
 | Branch | Purpose                                             | Tags         |
 | ------ | --------------------------------------------------- | ------------ |
-| `dev`  | Integration branch. All work is merged here first.  | `vX.Y.Z-rcN` |
-| `main` | Stable branch. Only contains approved releases.     | `vX.Y.Z`     |
+| `dev`  | Integration branch, with the full linear history.   | `vX.Y.Z-rcN` |
+| `main` | Default branch. Only receives releases.             | `vX.Y.Z`     |
+
+`main` is the default branch, so anyone who clones the repository gets the
+latest release. `git log --first-parent main` lists only the releases.
 
 Workflow:
 
-1. Create a branch from `dev`, named `feature/<short-name>` or
-   `fix/<short-name>`.
+1. Create a branch from `dev`, named after the change type, e.g.
+   `feat/<short-name>`, `fix/<short-name>` or `docs/<short-name>`.
 2. Before merging, rebase it onto the latest `dev`.
 3. Merge into `dev` **fast-forward only**, keeping a linear history.
 4. When `dev` is ready for a release, tag a release candidate on `dev`:
    `vX.Y.Z-rcN` (e.g. `v0.2.0-rc1`, `v0.2.0-rc2`, ...).
-5. Once a release candidate is validated, fast-forward `main` to that commit
-   and tag it as the release: `vX.Y.Z`.
+5. Once a release candidate is validated, prepare the release on `dev` with
+   a `chore(release): vX.Y.Z` commit (versions in `\Provides…` and the
+   changelog section).
+6. Open a pull request from `dev` to `main` and merge it with a **merge
+   commit**. Tag that merge commit as the release: `vX.Y.Z`.
 
 ```text
-feature/foo     o---o
+feat/foo        o---o
                /     \  (rebase + fast-forward)
-dev  ---o-----o-------o---o---o
-                          |   |
-                   v0.2.0-rc1 v0.2.0-rc2
-                              |  (fast-forward once approved)
-main ---o---------------------o
-                            v0.2.0
+dev  ---o-----o-------o---o---o---o
+                          |   |   |
+                 v0.2.0-rc1   |   chore(release): v0.2.0
+                     v0.2.0-rc2    \
+                                    \  (pull request, merge commit)
+main ---o----------------------------o
+                                   v0.2.0
 ```
 
 Typical commands for keeping your branch up to date:
@@ -270,10 +281,10 @@ reviewers verify them during the review.
 - [ ] **Dependencies**: any new `\RequirePackage` is justified and available
       in a standard TeX Live installation.
 - [ ] **Single responsibility**: the change belongs to the component it
-      touches (`cxdoc` for layout and style, `cxtrace` for traceability
-      items).
-- [ ] **Documented**: `README.md` and `examples/` are updated for user-facing
-      changes.
+      touches (`cxdoc` for layout and style, `cxrev` for the revision
+      history, `cxtrace` for traceability items).
+- [ ] **Documented**: the package `README.md` and `examples/` are updated
+      for user-facing changes.
 - [ ] **Licensed**: SPDX identifiers are correct; new `.cls`/`.sty` files
       include the copyright and maintainer blocks.
 - [ ] **Versioned**: the `\Provides…` date and version are updated if
