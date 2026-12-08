@@ -13,8 +13,9 @@ and this project adheres to
 - cxtrace: **breaking change**. Requirements are defined apart from the
   document that prints them: the `requirement` environment only stores the
   ID, the fields (`\name`, `\type`, `\priority`, `\precedence`) and the
-  description, and `\printrequirement`, `\printrequirements` and
-  `\listofrequirements` print them. A printed requirement can be referenced
+  description, and `\printrequirement`, `\printrequirements`,
+  `\listofrequirements` and `\requirementstable` (a numbered table with a
+  caption) print them. A printed requirement can be referenced
   with `\ref{<id>}`. The `rationale` and `verification` fields and the
   key-value interface are removed.
 

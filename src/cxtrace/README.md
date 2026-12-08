@@ -60,20 +60,27 @@ the description gives an error.
 \listofrequirements
 \printrequirements
 As stated in \ref{REQ-002}, ...
+Table~\ref{tab:reqs} lists the requirements.
+\requirementstable[System requirements][tab:reqs]
 ```
 
-| Command                     | Result                                        |
-| --------------------------- | --------------------------------------------- |
-| `\printrequirement{<id>}`   | The requirement block, where it is called     |
-| `\printrequirements`        | Every requirement block, in definition order  |
-| `\listofrequirements`       | Unnumbered section with a summary table       |
-| `\ref{<id>}`, `\pageref`    | Standard references to a printed requirement  |
+| Command                                  | Result                                       |
+| ---------------------------------------- | -------------------------------------------- |
+| `\printrequirement{<id>}`                | The requirement block, where it is called    |
+| `\printrequirements`                     | Every requirement block, in definition order |
+| `\listofrequirements`                    | Unnumbered section with a summary table      |
+| `\requirementstable[<caption>][<label>]` | The summary table as a numbered table        |
+| `\ref{<id>}`, `\pageref`                 | Standard references to a printed requirement |
 
 - The block is a table as wide as the line, so it also works in two-column
   mode. Empty fields are not printed.
 - The summary table lists every defined requirement (ID, name, type and
-  priority). Like any `longtable`, it can span several pages but cannot be
-  used in two-column mode.
+  priority). `\listofrequirements` prints it in its own unnumbered section,
+  like `\listoffigures`; `\requirementstable` prints it as one more table,
+  with a numbered caption (`Requirements` by default), which appears in
+  `\listoftables` and can be referenced with the optional label. Like any
+  `longtable`, it can span several pages, repeating the header, but cannot
+  be used in two-column mode.
 - Printing a requirement creates a label named after its ID, so `\ref` and
   `\pageref` work as usual. Print each requirement once per document, and
   do not use its ID as another label.
@@ -98,6 +105,7 @@ The labels can be redefined, e.g. to translate them:
 | Command                       | Default                |
 | ----------------------------- | ---------------------- |
 | `\listrequirementname`        | `List of requirements` |
+| `\requirementstablename`      | `Requirements`         |
 | `\requirementidname`          | `ID`                   |
 | `\requirementnamename`        | `Name`                 |
 | `\requirementtypename`        | `Type`                 |

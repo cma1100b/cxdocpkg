@@ -45,6 +45,7 @@
 % Redefine them to change the language, e.g.
 % \renewcommand{\listrequirementname}{Lista de requisitos}
 \newcommand{\listrequirementname}{List of requirements}
+\newcommand{\requirementstablename}{Requirements}
 \newcommand{\requirementidname}{ID}
 \newcommand{\requirementnamename}{Name}
 \newcommand{\requirementtypename}{Type}
@@ -219,9 +220,10 @@
         \forlistloop{\cxtrace@print}{\cxtrace@reqs}%
 }
 
-% \listofrequirements: unnumbered section with a summary table. It uses a
-% longtable, so it cannot be used in two-column mode. The rows are built
-% before the table, since a loop cannot cross table cells.
+% Summary table of every requirement (ID, name, type and priority). It uses
+% a longtable, so it can span several pages but cannot be used in two-column
+% mode. The rows are built before the table, since a loop cannot cross table
+% cells.
 \newcommand{\cxtrace@listrows}{}
 \newcommand{\cxtrace@addlistrow}[1]{%
         \eappto\cxtrace@listrows{%
@@ -231,26 +233,48 @@
                 \noexpand\cxtrace@field{#1}{priority} \noexpand\\
         }%
 }
-\NewDocumentCommand{\listofrequirements}{}{%
+\newcommand{\cxtrace@listhead}{%
+        \toprule
+        \textbf{\requirementidname} &
+                \textbf{\requirementnamename} &
+                \textbf{\requirementtypename} &
+                \textbf{\requirementpriorityname} \\
+        \midrule
+}
+% \cxtrace@summary{<command>}{<first rows>}: the table, with <first rows>
+% (e.g. the caption) before the header on the first page only
+\newcommand{\cxtrace@summary}[2]{%
         \ifdefempty{\cxtrace@reqs}{%
-                \PackageWarning{cxtrace}{\string\listofrequirements\space
-                        without any requirement}%
+                \PackageWarning{cxtrace}{\string#1\space without any
+                        requirement}%
         }{%
                 \def\cxtrace@listrows{}%
                 \forlistloop{\cxtrace@addlistrow}{\cxtrace@reqs}%
-                \section*{\listrequirementname}%
                 \begin{xltabular}{\linewidth}%
                         {@{}l >{\raggedright\arraybackslash}X l l@{}}
-                        \toprule
-                        \textbf{\requirementidname} &
-                                \textbf{\requirementnamename} &
-                                \textbf{\requirementtypename} &
-                                \textbf{\requirementpriorityname} \\
-                        \midrule
+                        #2%
+                        \cxtrace@listhead
+                        \endfirsthead
+                        \cxtrace@listhead
                         \endhead
                         \cxtrace@listrows
                         \bottomrule
                 \end{xltabular}%
+        }%
+}
+
+% \listofrequirements: unnumbered section with the summary table, like
+% \listoffigures
+\NewDocumentCommand{\listofrequirements}{}{%
+        \ifdefempty{\cxtrace@reqs}{}{\section*{\listrequirementname}}%
+        \cxtrace@summary{\listofrequirements}{}%
+}
+
+% \requirementstable[<caption>][<label>]: the summary table as a numbered
+% table with a caption, where it is called
+\NewDocumentCommand{\requirementstable}{O{\requirementstablename} o}{%
+        \cxtrace@summary{\requirementstable}{%
+                \caption{#1}\IfValueT{#2}{\label{#2}}\\
         }%
 }
 
