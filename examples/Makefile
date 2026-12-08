@@ -21,8 +21,11 @@ OBJD      = $(BUILDD)/$(ENGINE)
 
 export TEXINPUTS := $(CFGD)//:
 
-STYF      =
+STYF     := $(wildcard $(CFGD)/*/*.sty)
 CLSF      = $(CFGD)/cxdoc/cxdoc.cls
+
+# Files included by the examples (e.g. reqs/REQ-001.tex)
+INCF     := $(wildcard */*.tex)
 
 SRCS     := $(wildcard *.tex)
 OBJS     := $(SRCS:%.tex=$(OBJD)/%.pdf)
@@ -35,7 +38,7 @@ BOXES     = ^(Overfull|Underfull) .[hv]box
 
 all: $(OBJS)
 
-$(OBJD)/%.pdf: %.tex $(CLSF) $(STYF)
+$(OBJD)/%.pdf: %.tex $(CLSF) $(STYF) $(INCF)
 	mkdir -p $(dir $@)
 	$(TEX) $(LATEXMK_$(ENGINE)) $(TEXFLAGS) -output-directory=$(OBJD) $<
 
