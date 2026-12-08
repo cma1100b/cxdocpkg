@@ -1,12 +1,10 @@
 % SPDX-License-Identifier: LPPL-1.3c
 %
-% Style package ment for trazable items:
-% - Requirements
-% - Tests
-% - Test results
-% - Checkpoints
+% Traceability items for CX documents. Each item is defined apart from the
+% document that prints it, usually in its own file, and the document decides
+% where and what to print.
 %
-% Currently only Requirements are implemented.
+% Currently only requirements are implemented.
 %
 %% Copyright (c) 2026 Carlos Madrid
 %%
@@ -25,38 +23,253 @@
 %% This work consists of the cxtrace.sty file.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cxtrace}[2026/10/16 v1.0 Trazable items style package]
+\ProvidesPackage{cxtrace}[2026/12/08 v0.4.0-rc1 CX traceability items]
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Package inclusion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Lists, \csgdef and emptiness tests
+\RequirePackage{etoolbox}
+
+% Requirement blocks (tabularx) and the summary table, which can break across
+% pages (xltabular)
 \RequirePackage{tabularx}
+\RequirePackage{xltabular}
 \RequirePackage{booktabs}
-\RequirePackage{xcolor}
-\RequirePackage{pgfkeys}
-\RequirePackage{xparse}
 
-% Define keys for requirement metadata
-\pgfkeys{
-        requirement/.cd,
-        id/.store in=\myreq@id,
-        name/.store in=\myreq@name,
-        type/.store in=\myreq@type,
-        rationale/.store in=\myreq@rationale,
-        verification/.store in=\myreq@verification,
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Labels
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Redefine them to change the language, e.g.
+% \renewcommand{\listrequirementname}{Lista de requisitos}
+\newcommand{\listrequirementname}{List of requirements}
+\newcommand{\requirementidname}{ID}
+\newcommand{\requirementnamename}{Name}
+\newcommand{\requirementtypename}{Type}
+\newcommand{\requirementpriorityname}{Priority}
+\newcommand{\requirementdescriptionname}{Description}
+\newcommand{\requirementprecedencename}{Precedence}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Requirement definition
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Each field is stored in \cxtrace@req@<id>@<field>, with the fields name,
+% type, priority, precedence and desc (description). \cxtrace@reqs keeps the
+% IDs in definition order (etoolbox list).
+\newcommand{\cxtrace@reqs}{}
+\newcommand{\cxtrace@id}{}
+
+% \cxtrace@field{<id>}{<field>}: stored value
+\newcommand{\cxtrace@field}[2]{\csuse{cxtrace@req@#1@#2}}
+
+% Inside the requirement environment, \name, \type, \priority and \precedence
+% are markers that the field reader recognises. Each one has a different
+% meaning, so that \@ifnextchar can tell them apart; if one is executed, it
+% was written after the description.
+\newcommand{\cxtrace@fielderror}[1]{%
+        \PackageError{cxtrace}{\string#1 must be at the start of the
+                requirement}{Move the field before the description.}%
+}
+\newcommand{\cxtrace@m@name}{\cxtrace@fielderror\name}
+\newcommand{\cxtrace@m@type}{\cxtrace@fielderror\type}
+\newcommand{\cxtrace@m@priority}{\cxtrace@fielderror\priority}
+\newcommand{\cxtrace@m@precedence}{\cxtrace@fielderror\precedence}
+
+% Field reader: while the next token (skipping spaces and blank lines) is a
+% field, store its argument; the rest, up to \cxtrace@end, is the
+% description. The body is read as tokens, never executed, so counters,
+% footnotes and labels in the description are not duplicated.
+\newcommand{\cxtrace@scan}{%
+        \@ifnextchar\par{\cxtrace@skippar}{%
+        \@ifnextchar\name{\cxtrace@set{name}}{%
+        \@ifnextchar\type{\cxtrace@set{type}}{%
+        \@ifnextchar\priority{\cxtrace@set{priority}}{%
+        \@ifnextchar\precedence{\cxtrace@set{precedence}}{%
+        \cxtrace@rest}}}}}%
+}
+\long\def\cxtrace@skippar\par{\cxtrace@scan}
+% #1: field, #2: field marker, #3: value
+\long\def\cxtrace@set#1#2#3{%
+        \csgdef{cxtrace@req@\cxtrace@id @#1}{#3}%
+        \cxtrace@scan
+}
+\long\def\cxtrace@rest#1\cxtrace@end{%
+        \csgdef{cxtrace@req@\cxtrace@id @desc}{#1}%
 }
 
-% Define the requirement environment
-% #1: Key-value metadata pairs
-% #2: Environment body (acts as the Description)
+% \begin{requirement}{<id>} <fields> <description> \end{requirement}:
+% stores the requirement, prints nothing
 \NewDocumentEnvironment{requirement}{m +b}{%
-        \pgfkeys{requirement/.cd, #1}%
-        \par\noindent
-        \begin{tabularx}{\textwidth}{lXlX}
-                \toprule
-                \textbf{ID:}           & \myreq@id                                               & \textbf{Type:} & \myreq@type \\ \midrule
-                \textbf{Name:}         & \multicolumn{3}{l|}{\myreq@name}                                                       \\ \midrule
-                \textbf{Description:}  & \multicolumn{3}{p{0.82\textwidth}}{#2}                                                 \\ \midrule
-                \textbf{Rationale:}    & \multicolumn{3}{p{0.82\textwidth}}{\myreq@rationale}                                   \\ \midrule
-                \textbf{Verification:} & \multicolumn{3}{p{0.82\textwidth}}{\myreq@verification}                                \\ \bottomrule
-        \end{tabularx}
-        \vspace{1em}
-}{%
+        \ifcsdef{cxtrace@req@#1@desc}{%
+                \PackageError{cxtrace}{Requirement `#1' is already
+                        defined}{Each requirement needs a unique ID.}%
+        }{%
+                \listgadd{\cxtrace@reqs}{#1}%
+                \gdef\cxtrace@id{#1}%
+                \csgdef{cxtrace@req@#1@name}{}%
+                \csgdef{cxtrace@req@#1@type}{}%
+                \csgdef{cxtrace@req@#1@priority}{}%
+                \csgdef{cxtrace@req@#1@precedence}{}%
+                \cxtrace@markers
+                \cxtrace@scan#2\cxtrace@end
+                \ifcsempty{cxtrace@req@#1@name}{%
+                        \PackageWarning{cxtrace}{Requirement `#1' has no
+                                \string\name}%
+                }{}%
+        }%
+}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% References
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Printing a requirement creates a label named after its ID, whose text is
+% the ID, so \ref{<id>} and \pageref{<id>} work as usual
+\newcommand{\cxtrace@anchor}[1]{%
+        \begingroup
+                \ifdefined\phantomsection\phantomsection\fi
+                \def\@currentlabel{#1}%
+                \label{#1}%
+        \endgroup
 }
+
+% \cxtrace@idref{<id>}: the ID, linked if the requirement is printed in this
+% document (its label exists), plain text otherwise
+\newcommand{\cxtrace@idref}[1]{\ifcsdef{r@#1}{\ref{#1}}{#1}}
+
+% \cxtrace@forprec{<id>}{<handler>}: <handler>{<id>} for each precedence.
+% IDs cannot contain spaces, so all of them are removed from the list.
+\def\cxtrace@nospaces#1{\zap@space#1 \@empty}
+\newcommand{\cxtrace@forprec}[2]{%
+        \letcs\cxtrace@tmp{cxtrace@req@#1@precedence}%
+        \edef\cxtrace@tmp{%
+                \expandafter\cxtrace@nospaces\expandafter{\cxtrace@tmp}}%
+        \def\cxtrace@do{\forcsvlist{#2}}%
+        \expandafter\cxtrace@do\expandafter{\cxtrace@tmp}%
+}
+
+% Precedence IDs separated by commas
+\newcommand{\cxtrace@precitem}[1]{\cxtrace@sep\cxtrace@idref{#1}}
+\newcommand{\cxtrace@precedence}[1]{%
+        \def\cxtrace@sep{\def\cxtrace@sep{, }}%
+        \cxtrace@forprec{#1}{\cxtrace@precitem}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Printing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \cxtrace@row{<label>}{<id>}{<field>}: block row, only if not empty
+\newcommand{\cxtrace@row}[3]{%
+        \ifcsempty{cxtrace@req@#2@#3}{}{%
+                \textbf{#1} & \cxtrace@field{#2}{#3} \\
+        }%
+}
+
+% \cxtrace@markers: field markers, so that a field written after the
+% description gives a clear error when it is printed
+\newcommand{\cxtrace@markers}{%
+        \let\name\cxtrace@m@name
+        \let\type\cxtrace@m@type
+        \let\priority\cxtrace@m@priority
+        \let\precedence\cxtrace@m@precedence
+}
+
+% Requirement block, with ragged-right values so that narrow columns do not
+% leave gaps. The label goes outside the tabularx, which typesets its body
+% several times.
+\newcommand{\cxtrace@print}[1]{%
+        \par\addvspace{\medskipamount}%
+        \begingroup
+        \cxtrace@markers
+        \noindent
+        \cxtrace@anchor{#1}%
+        \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+                \toprule
+                \textbf{#1} & \textbf{\cxtrace@field{#1}{name}} \\
+                \midrule
+                \cxtrace@row{\requirementtypename}{#1}{type}
+                \cxtrace@row{\requirementpriorityname}{#1}{priority}
+                \cxtrace@row{\requirementdescriptionname}{#1}{desc}
+                \ifcsempty{cxtrace@req@#1@precedence}{}{%
+                        \textbf{\requirementprecedencename} &
+                                \cxtrace@precedence{#1} \\
+                }
+                \bottomrule
+        \end{tabularx}%
+        \par
+        \endgroup
+        \addvspace{\medskipamount}%
+}
+
+% \printrequirement{<id>}: the requirement block, where it is called
+\NewDocumentCommand{\printrequirement}{m}{%
+        \ifcsdef{cxtrace@req@#1@desc}{%
+                \cxtrace@print{#1}%
+        }{%
+                \PackageWarning{cxtrace}{Requirement `#1' is not defined}%
+        }%
+}
+
+% \printrequirements: every requirement, in definition order
+\NewDocumentCommand{\printrequirements}{}{%
+        \forlistloop{\cxtrace@print}{\cxtrace@reqs}%
+}
+
+% \listofrequirements: unnumbered section with a summary table. It uses a
+% longtable, so it cannot be used in two-column mode. The rows are built
+% before the table, since a loop cannot cross table cells.
+\newcommand{\cxtrace@listrows}{}
+\newcommand{\cxtrace@addlistrow}[1]{%
+        \eappto\cxtrace@listrows{%
+                \noexpand\cxtrace@idref{#1} &
+                \noexpand\cxtrace@field{#1}{name} &
+                \noexpand\cxtrace@field{#1}{type} &
+                \noexpand\cxtrace@field{#1}{priority} \noexpand\\
+        }%
+}
+\NewDocumentCommand{\listofrequirements}{}{%
+        \ifdefempty{\cxtrace@reqs}{%
+                \PackageWarning{cxtrace}{\string\listofrequirements\space
+                        without any requirement}%
+        }{%
+                \def\cxtrace@listrows{}%
+                \forlistloop{\cxtrace@addlistrow}{\cxtrace@reqs}%
+                \section*{\listrequirementname}%
+                \begin{xltabular}{\linewidth}%
+                        {@{}l >{\raggedright\arraybackslash}X l l@{}}
+                        \toprule
+                        \textbf{\requirementidname} &
+                                \textbf{\requirementnamename} &
+                                \textbf{\requirementtypename} &
+                                \textbf{\requirementpriorityname} \\
+                        \midrule
+                        \endhead
+                        \cxtrace@listrows
+                        \bottomrule
+                \end{xltabular}%
+        }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Checks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% At the end, so that the order of the definitions does not matter: every
+% precedence must be a defined requirement
+\newcommand{\cxtrace@checkid}[1]{%
+        \ifcsdef{cxtrace@req@#1@desc}{}{%
+                \PackageWarningNoLine{cxtrace}{Requirement
+                        `\cxtrace@from' has an undefined precedence `#1'}%
+        }%
+}
+\newcommand{\cxtrace@checkprec}[1]{%
+        \def\cxtrace@from{#1}%
+        \cxtrace@forprec{#1}{\cxtrace@checkid}%
+}
+\AtEndDocument{\forlistloop{\cxtrace@checkprec}{\cxtrace@reqs}}
+
+\endinput

@@ -1,0 +1,49 @@
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Usage example of the cxtrace package: requirements are defined in their own
+% files (reqs/) and this document decides where and what to print
+%
+% Copyright (c) 2026 Carlos Madrid
+
+\documentclass{cxdoc}
+
+\usepackage[english]{babel}
+\usepackage{cxtrace}
+
+\project{Example Project}
+\docid{EX01-0002}
+\docversion{v1.0}
+
+\title{Example Requirements}
+\author{Carlos Madrid}
+
+% Requirement definitions: they print nothing
+\input{reqs/SYS-001}
+\input{reqs/REQ-001}
+\input{reqs/REQ-002}
+\input{reqs/REQ-003}
+\input{reqs/REQ-004}
+
+\begin{document}
+
+\maketitle
+
+% Summary table of every defined requirement
+\listofrequirements
+
+\section{Functional requirements}
+
+\printrequirement{REQ-001}
+\printrequirement{REQ-002}
+
+As stated in \ref{REQ-002}, every document is a PDF file.
+
+% The blocks fit the column width in two-column mode
+\twocolumn
+\section{Other requirements}
+
+\printrequirement{REQ-003}
+\printrequirement{REQ-004}
+\onecolumn
+
+\end{document}
