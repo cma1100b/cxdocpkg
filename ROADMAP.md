@@ -16,7 +16,7 @@ release each:
 | Release  | Content                                    |
 | -------- | ------------------------------------------ |
 | `v0.3.0` | `cxrev` (released)                         |
-| `v0.4.0` | [`cxtrace`](#cxtrace-traceability-items)   |
+| `v0.4.0` | `cxtrace`: requirements (in progress)      |
 
 ## Document class (`cxdoc`)
 
@@ -26,14 +26,33 @@ release each:
 - **Proposal**: a consistent heading style (e.g. with `titlesec`) matching
   the cover. Postponed until the cover design is defined.
 
+## Traceability (`cxtrace`)
+
+### Other traceability items
+
+- **Status**: Idea
+- **Proposal**: the rest of the traceability tree, defined like the
+  requirements (one file per item, printed by the document), each one
+  linked to the requirements it covers:
+
+  ```text
+  Requirement <-1..*----0..*- Test case <-1----0..*- Test result
+  Requirement <-1..*----0..*- Use case
+  Requirement <-1..*----0..*- Analysis validation
+  Requirement --0..*-> Requirement   (precedence, done in v0.4.0)
+  ```
+
+  Still to be designed: the fields of each item and how the links are
+  printed.
+
+### Requirement extras
+
+- **Status**: Idea
+- **Proposal**: filter `\printrequirements` and `\listofrequirements` (e.g.
+  by type or priority), and a traceability matrix between requirements and
+  the other items once they exist.
+
 ## New packages
-
-### `cxtrace`: traceability items
-
-- **Status**: Planned for `v0.4.0`
-- **Proposal**: complete the preliminary package in `src/cxtrace/`, which
-  only implements requirements so far, with tests, test results and
-  checkpoints, so it can be used in real documents.
 
 ### `cxdraft`: drafting helpers
 
