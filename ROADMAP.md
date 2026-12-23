@@ -16,7 +16,10 @@ release each:
 | Release  | Content                                    |
 | -------- | ------------------------------------------ |
 | `v0.3.0` | `cxrev` (released)                         |
-| `v0.4.0` | `cxtrace`: requirements (in progress)      |
+| `v0.4.0` | `cxtrace` (released)                       |
+
+v1.0.0 Isn't ready, there are still some functionalities missing, and there
+is a need for revising the versioning strategy of each pacakge.
 
 ## Document class (`cxdoc`)
 
