@@ -35,7 +35,9 @@ cxdocpkg
 ├── Makefile                  build the examples in Docker
 ├── examples
 │   ├── Makefile              build the examples locally
-│   └── cxdoc.tex
+│   ├── cxdoc.tex
+│   ├── cxtrace.tex
+│   └── reqs/                 requirements used by cxtrace.tex
 └── src
     ├── cxdoc
     │   ├── README.md         usage of the class
@@ -56,7 +58,7 @@ Each class and package has its own README with its usage:
 | --------------------------------------- | --------------------------------- |
 | [`cxdoc`](src/cxdoc/README.md)          | Document class: layout and covers |
 | [`cxrev`](src/cxrev/README.md)          | Revision history                  |
-| [`cxtrace`](src/cxtrace/README.md)      | Traceability items (preliminary)  |
+| [`cxtrace`](src/cxtrace/README.md)      | Traceability items: requirements  |
 
 See the files in `examples` for complete usage examples.
 
